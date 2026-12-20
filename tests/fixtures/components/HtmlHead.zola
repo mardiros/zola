@@ -1,0 +1,8 @@
+---
+title: str
+description: str = ""
+---
+<head>
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+</head>
