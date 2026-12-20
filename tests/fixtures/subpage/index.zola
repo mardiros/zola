@@ -1,0 +1,9 @@
+---
+from ..components import Layout
+
+title = "Hello Zola"
+---
+
+<Layout title={title}>
+    <p>Welcome from subpage</p>
+</Layout>

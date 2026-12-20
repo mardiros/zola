@@ -6,7 +6,12 @@ import pytest
 
 @pytest.fixture()
 def root():
-    return Path(__file__).parent
+    return Path(__file__).parents[1]
+
+
+@pytest.fixture
+def source_dir(root) -> Path:
+    return root / "tests" / "fixtures"
 
 
 @pytest.fixture()

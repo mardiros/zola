@@ -72,11 +72,9 @@ def test_parse_component():
     assert component.template == "<html/>"
 
 
-def test_parse_component_file(root: Path):
+def test_parse_component_file(source_dir: Path):
     parser = Parser()
-    component = parser.parse_component_file(
-        root / "fixtures" / "components" / "Layout.zola"
-    )
+    component = parser.parse_component_file(source_dir / "components" / "Layout.zola")
     assert (
         component.template
         == textwrap.dedent(

@@ -1,5 +1,4 @@
 import ast
-import os
 from collections.abc import Iterator
 from pathlib import Path
 from types import FunctionType
@@ -76,9 +75,9 @@ def evaluate_values(
 
 
 class ComponentLoader:
-    def __init__(self, parser: Parser, catalog: Catalog):
+    def __init__(self, parser: Parser):
         self.parser = parser
-        self.catalog = catalog
+        self.catalog = Catalog()
         self.loading: set[Path] = set()
         self.loaded: dict[Path, ZolaComponent] = {}
 
@@ -86,8 +85,8 @@ class ComponentLoader:
         for alias in imported.names:
             if imported.module:
                 zolafile = (
-                    path.parent
-                    / imported.module.replace(".", os.path.sep)
+                    path.parents[imported.level - 1]
+                    / imported.module
                     / (alias.name + ".zola")
                 )
             else:
@@ -106,7 +105,8 @@ class ComponentLoader:
         fn = compile_component(component_name, definition, namespace)
         xcomponent = self.catalog.component(component_name)(fn)
         return ZolaComponent(
-            fn=xcomponent, context=evaluate_values(definition, namespace)
+            fn=xcomponent,
+            context=evaluate_values(definition, namespace),
         )
 
     def load(self, path: Path) -> ZolaComponent:
