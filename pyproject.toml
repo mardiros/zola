@@ -1,0 +1,24 @@
+[project]
+name = "zola"
+version = "0.1.0"
+description = "Yet another website generator"
+readme = "README.md"
+authors = [
+    { name = "Guillaume Gauvrit", email = "guillaume@gauvr.it" }
+]
+requires-python = ">=3.11,<4"
+dependencies = [
+    "xcomponent>=0.15.0,<1",
+]
+
+[dependency-groups]
+dev = [
+    "beautifulsoup4>=4.15.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"

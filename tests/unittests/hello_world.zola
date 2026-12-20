@@ -1,0 +1,29 @@
+---
+@catalog.component
+def Layout(title: str, children: XNode) -> str:
+    return """
+    <>
+        <!DOCTYPE html>
+        <html>
+            <HtmlHead title={title}/>
+            <body>
+                {children}
+            </body>
+        </html>
+    </>
+    """
+
+@catalog.component
+def HtmlHead(title: str, description: str = "") -> str:
+    return """
+    <head>
+        <title>{title}</title>
+    </head>
+    """
+
+title = "Hello Zola"
+---
+
+<Layout title={title}>
+    <p>Welcome to Zola</p>
+</Layout>
