@@ -38,4 +38,4 @@ jobs:
 
       - name: "Test sdist"
         run: |
-          python -c "from zola import __version__; print(__version__, end='')"
+          zola --help
