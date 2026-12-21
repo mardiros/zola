@@ -34,7 +34,7 @@ jobs:
 
       - name: "Install"
         run: |
-          pip install dist/zola-*.whl --force-reinstall
+          pip install dist/zola-ssg-*.whl --force-reinstall
 
       - name: "Test sdist"
         run: |
