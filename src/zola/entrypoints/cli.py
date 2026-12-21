@@ -16,7 +16,7 @@ def build(args: argparse.Namespace) -> int:
         return 1
 
     try:
-        Renderer().render_dir(source_dir, output_dir, public_dir)
+        Renderer(source_dir, output_dir, public_dir).render_dir()
     except Exception as exc:  # noqa
         print(f"Build failed: {exc}", file=sys.stderr)
         return 1
