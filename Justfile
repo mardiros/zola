@@ -11,11 +11,10 @@ upgrade:
     uv sync --group dev --group doc --upgrade
 
 doc:
-    cd docs && uv run make html
-    xdg-open docs/build/html/index.html
+    cd docs && uv run zola dev --out-dir _build
 
-cleandoc:
-    cd docs && uv run make clean
+builddoc:
+    cd docs && uv run zola build --out-dir _build
 
 test: lint typecheck unittest
 

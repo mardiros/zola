@@ -1,0 +1,61 @@
+---
+from layouts import Layout
+
+title = "Getting Started"
+description = "Create your first Zola website."
+---
+
+<Layout title={title} description={description}>
+    <h1>Getting Started</h1>
+
+    <p>
+        Welcome to Zola. This guide will help you create your
+        first website.
+    </p>
+
+    <h2>Project structure</h2>
+
+    <pre>
+        <code>
+src/
+├── pages/
+│   └── index.zola
+└── layouts/
+    └── Layout.zola
+        </code>
+    </pre>
+
+
+    <h2>Add a layout</h2>
+
+    <p>Create an <strong><code>Layout.zola</code></strong> file:</p>
+
+    <pre>
+        <code>
+---
+children: XNode
+---
+
+{"<!DOCTYPE html>"}<br/>
+{"<html>"}<br/>
+{"    <body>"}<br/>
+{"        {children}"}<br/>
+{"    </body>"}<br/>
+{"</html>"}
+        </code>
+    </pre>
+
+    <h2>Your first page</h2>
+
+    <p>Create an <strong><code>index.zola</code></strong> file:</p>
+
+    <pre>
+        <code>
+---
+title = "Hello Zola"
+---
+
+{"<h1>"}Hello Zola{"<"}/h1{">"}
+        </code>
+    </pre>
+</Layout>

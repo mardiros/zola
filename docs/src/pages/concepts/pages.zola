@@ -1,0 +1,125 @@
+---
+from layouts import Layout
+
+title = "Pages"
+description = "Learn how pages work in Zola."
+---
+
+<Layout title={title} description={description}>
+    <h1>Pages</h1>
+    <p>
+        Pages are the entry points of your website. Each page is written
+        in a <code>.zola</code> file and generates a static HTML document
+        during the build process.
+    </p>
+
+    <h2>Creating a page</h2>
+
+    <p>
+        A page contains a Python frontmatter block followed by an
+        XComponent template.
+    </p>
+
+    <pre><code>---
+title = "Hello Zola"
+description = "My first Zola page"
+---
+{"<>"}<br/>
+{"    <h1>{title}</h1>"}<br/>
+{"    <p>Welcome to my website.</p>"}<br/>
+{"</>"}<br/>
+</code></pre>
+
+    <p>
+        Variables declared in the frontmatter are available inside
+        the template.
+    </p>
+
+    <h2>Project structure</h2>
+
+    <p>
+        Pages are organized inside your source directory. Nested
+        directories are supported.
+    </p>
+
+    <pre><code>my-site/
+├── src/
+│   ├── pages/
+│   │   ├── index.zola
+│   │   ├── about.zola
+│   │   └── blog/
+│   │       └── first-post.zola
+│   ├── components/
+│   └── layouts/
+│       └── Layout.zola
+└── public/
+    └── favicon.ico
+</code></pre>
+    <h2>Generated files</h2>
+
+    <p>
+        During the build, Zola transforms page files into HTML files.
+        The directory structure is preserved and the <code>.zola</code>
+        extension is replaced with <code>.html</code>.
+    </p>
+
+    <pre><code>dist/
+├── index.html
+├── about.html
+└── blog/
+    └── first-post.html</code></pre>
+
+    <h2>Using components</h2>
+
+    <p>
+        Pages can import and use components to share layouts and
+        reusable UI elements.
+    </p>
+
+    <pre><code>---
+from .components import Layout
+
+title = "About"
+---
+
+{"<Layout title={title}>"}<br/>
+{"    <h1>About us</h1>"}<br/>
+{"    <p>This is our about page.</p>"}<br/>
+{"</Layout>"}</code></pre>
+
+    <h2>Static assets</h2>
+
+    <p>
+        Files other than <code>.zola</code> files are copied to the
+        output directory without modification. This includes CSS,
+        JavaScript, images and fonts.
+    </p>
+
+    <pre><code>my-site/
+├── src/
+│   ├── pages/
+│   │   └── index.zola
+│   ├── components/
+│   └── layouts/
+└── public/
+    └── images/
+</code></pre>
+    <p>
+        After building, the stylesheet is available at
+        <code>dist/styles/main.css</code>.
+    </p>
+
+    <h2>Development mode</h2>
+
+    <p>
+        Zola provides a development server that watches your source
+        directory and rebuilds the website whenever a file changes.
+    </p>
+
+    <pre><code>zola dev</code></pre>
+
+    <p>
+        By default, the development server serves the generated
+        website locally at <code>http://127.0.0.1:8000</code>.
+    </p>
+</Layout>

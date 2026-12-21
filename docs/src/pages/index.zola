@@ -1,0 +1,31 @@
+---
+from layouts import Layout
+
+title = "Documentation"
+description = "Welcome to Zola documentation."
+---
+
+<Layout title={title} description={description}>
+    <section class="hero">
+        <h1>Build websites with Python.</h1>
+
+        <p>
+            Zola is a modern static site generator inspired by Astro,
+            powered by Python and XComponent.
+        </p>
+
+        <a href="/getting-started.html">
+            Get started
+        </a>
+    </section>
+
+    <section>
+        <h2>Why Zola?</h2>
+
+        <ul>
+            <li>Write components using Python.</li>
+            <li>Build pages with XComponent.</li>
+            <li>Generate static HTML websites.</li>
+        </ul>
+    </section>
+</Layout>

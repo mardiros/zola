@@ -1,0 +1,91 @@
+---
+from layouts import Layout
+
+title = "zola dev"
+description = "Start a local development server with automatic rebuilds."
+---
+
+<Layout title="{title}" description="{description}">
+    <h1>zola dev</h1>
+
+    <p>The <code>zola dev</code> command starts a local development server for your Zola website.</p>
+
+    <p>
+        It builds your website, serves the generated files over HTTP and watches your source directory for changes.
+        Whenever a file is modified, Zola automatically rebuilds the website.
+    </p>
+
+    <h2>Basic usage</h2>
+
+    <p>Start the development server from your project directory:</p>
+
+    <pre><code>zola dev</code></pre>
+
+    <p>
+        By default, Zola uses <code>src/</code> as the source directory, <code>dist/</code> as the output directory and
+        starts the server at <code>http://127.0.0.1:8000</code>.
+    </p>
+
+    <h2>Options</h2>
+
+    <h3>Source directory</h3>
+
+    <p>Pass a directory as the first argument to specify where your source files are located.</p>
+
+    <pre><code>zola dev website/</code></pre>
+
+    <h3>Output directory</h3>
+
+    <p>Use <code>--out-dir</code> to change the build output directory.</p>
+
+    <pre><code>zola dev --out-dir public/</code></pre>
+
+    <h3>Host</h3>
+
+    <p>Use <code>--host</code> to specify the network interface on which the development server listens.</p>
+
+    <pre><code>zola dev --host 0.0.0.0</code></pre>
+
+    <p>Binding to <code>0.0.0.0</code> makes the server accessible from other devices on your local network.</p>
+
+    <h3>Port</h3>
+
+    <p>Use <code>--port</code> to select a different HTTP port.</p>
+
+    <pre><code>zola dev --port 3000</code></pre>
+
+    <h2>Automatic rebuilds</h2>
+
+    <p>The development server monitors your source directory for file changes.</p>
+
+    <p>When a change is detected, Zola automatically:</p>
+
+    <ol>
+        <li>Detects the filesystem change.</li>
+        <li>Rebuilds the website.</li>
+        <li>Updates the generated files in the output directory.</li>
+    </ol>
+
+    <p>The server continues running, so you can refresh your browser to see the latest changes.</p>
+
+    <h2>Stopping the server</h2>
+
+    <p>Press <code>Ctrl+C</code> in your terminal to stop the development server.</p>
+
+    <h2>Examples</h2>
+
+    <p>Use a custom source directory and port:</p>
+
+    <pre><code>zola dev website/ --port 3000</code></pre>
+
+    <p>Expose the server to your local network:</p>
+
+    <pre><code>zola dev --host 0.0.0.0 --port 3000</code></pre>
+
+    <h2>Production builds</h2>
+
+    <p>
+        The development server is intended for local development. To generate a website for deployment, use
+        <code>zola build</code> instead.
+    </p>
+</Layout>

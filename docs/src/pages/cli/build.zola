@@ -1,0 +1,117 @@
+---
+from layouts import Layout
+
+title = "Build"
+description = "Build your Zola website into static HTML files."
+---
+
+<Layout title={title} description={description}>
+    <h1>Build</h1>
+
+    <p>
+        The <code>zola build</code> command generates your website.
+        It processes all page files, resolves their components and
+        produces a static website ready to be deployed.
+    </p>
+
+    <h2>Basic usage</h2>
+
+    <p>
+        Run the build command from your project directory:
+    </p>
+
+    <pre><code>zola build</code></pre>
+
+    <p>
+        By default, Zola reads files from <code>src/</code> and writes
+        the generated website to <code>dist/</code>.
+    </p>
+
+    <h2>Options</h2>
+
+    <h3>Source directory</h3>
+
+    <p>
+        You can specify a custom source directory by passing it
+        as a positional argument.
+    </p>
+
+    <pre><code>zola build website/</code></pre>
+
+    <h3>Output directory</h3>
+
+    <p>
+        Use <code>--out-dir</code> to change where generated files
+        are written.
+    </p>
+
+    <pre><code>zola build --out-dir public/</code></pre>
+
+    <p>
+        You can combine both options:
+    </p>
+
+    <pre><code>zola build website/ --out-dir public/</code></pre>
+
+    <h2>What happens during a build?</h2>
+
+    <p>
+        Zola processes your source directory and performs several steps:
+    </p>
+
+    <ol>
+        <li>Scans the source directory for files.</li>
+        <li>Identifies pages and reusable components.</li>
+        <li>Resolves component dependencies.</li>
+        <li>Evaluates page frontmatter.</li>
+        <li>Renders pages into static HTML.</li>
+        <li>Copies static assets without modification.</li>
+    </ol>
+
+    <h2>Output structure</h2>
+
+    <p>
+        The generated directory preserves the source directory
+        structure. Page extensions are changed from
+        <code>.zola</code> to <code>.html</code>.
+    </p>
+
+    <pre><code>src/
+├── index.zola
+├── about.zola
+├── components/
+│   └── Layout.zola
+└── assets/
+    └── logo.svg
+
+dist/
+├── index.html
+├── about.html
+└── assets/
+    └── logo.svg</code></pre>
+
+    <h2>Build output</h2>
+
+    <p>
+        When the build succeeds, Zola reports that the website
+        has been generated in the output directory.
+    </p>
+
+    <pre><code>Building...
+Build completed: dist/</code></pre>
+
+    <p>
+        If an error occurs during parsing, component loading or
+        rendering, Zola reports the error and exits with a non-zero
+        status code.
+    </p>
+
+    <h2>Next steps</h2>
+
+    <p>
+        Once your website has been generated, you can preview it
+        locally using the development server:
+    </p>
+
+    <pre><code>zola dev</code></pre>
+</Layout>

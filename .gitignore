@@ -4,6 +4,7 @@ __pycache__/
 build/
 dist/
 wheels/
+docs/_build/
 *.egg-info
 
 # Virtual environments

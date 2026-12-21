@@ -1,0 +1,24 @@
+---
+from components import HtmlHead, Header, Sidebar
+
+title: str
+description: str = ""
+children: XNode
+---
+
+<!DOCTYPE html>
+<html lang="en">
+    <HtmlHead title={title} description={description}/>
+
+    <body>
+        <Header/>
+
+        <div class="docs-layout">
+            <Sidebar/>
+
+            <main class="docs-content">
+                {children}
+            </main>
+        </div>
+    </body>
+</html>
