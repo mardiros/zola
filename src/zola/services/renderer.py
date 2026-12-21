@@ -6,42 +6,76 @@ from zola.services.parser import Parser
 
 
 class Renderer:
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        source_dir: Path | str = "src",
+        output_dir: Path | str = "dist",
+        public_dir: Path | str = "public",
+    ) -> None:
+        self.source_dir = Path(source_dir).resolve()
+        self.output_dir = Path(output_dir).resolve()
+        self.public_dir = Path(public_dir).resolve()
         self.parser = Parser()
-        self.loader = ComponentLoader(self.parser)
+        self.loader = ComponentLoader(self.parser, self.source_dir)
 
     def render_file(self, path: Path | str) -> str:
         """Render a zola page."""
-        if not isinstance(path, Path):
-            path = Path(path)
-        page = self.loader.load(path)
-        return page()
+        try:
+            if not isinstance(path, Path):
+                path = Path(path)
+            page = self.loader.load(path)
+            return page()
+        except Exception as exc:  # noqa
+            raise SyntaxError(f"{path}: {exc}")
+
+    def reset(self) -> None:
+        self.loader = ComponentLoader(self.parser, self.source_dir)
 
     def render_dir(
         self,
-        source_dir: Path | str,
-        output_dir: Path | str = "dist",
     ) -> None:
-        source_dir = Path(source_dir)
-        output_dir = Path(output_dir)
 
-        if not source_dir.is_dir():
-            raise NotADirectoryError(source_dir)
+        pages_dir = self.source_dir / "pages"
 
-        if output_dir.exists():
-            shutil.rmtree(output_dir)
+        if not pages_dir.is_dir():
+            raise NotADirectoryError(pages_dir)
 
-        for file in sorted(source_dir.rglob("*.zola")):
-            definition = self.parser.parse_component_file(file)
+        if (
+            self.output_dir == self.source_dir
+            or self.source_dir in self.output_dir.parents
+        ):
+            raise ValueError("Output directory cannot be inside source directory")
 
-            if definition.is_component:
-                continue
+        if (
+            self.output_dir == self.public_dir
+            or self.public_dir in self.output_dir.parents
+        ):
+            raise ValueError("Output directory cannot contain public directory")
 
-            relative_path = file.relative_to(source_dir)
-            output_path = output_dir / relative_path.with_suffix(".html")
+        if self.output_dir.exists():
+            shutil.rmtree(self.output_dir)
+
+        self.output_dir.mkdir(parents=True)
+
+        # Render pages
+        for file in sorted(pages_dir.rglob("*.zola")):
+            relative_path = file.relative_to(pages_dir)
+            output_path = (self.output_dir / relative_path).with_suffix(".html")
 
             output_path.parent.mkdir(parents=True, exist_ok=True)
             output_path.write_text(
                 self.render_file(file),
                 encoding="utf-8",
             )
+
+        # Copy public assets
+        if self.public_dir.is_dir():
+            for file in self.public_dir.rglob("*"):
+                if not file.is_file():
+                    continue
+
+                relative_path = file.relative_to(self.public_dir)
+                output_path = self.output_dir / relative_path
+
+                output_path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(file, output_path)

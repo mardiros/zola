@@ -36,7 +36,7 @@ def test_parse_component():
     component = parser.parse_component(
         textwrap.dedent("""
         ---
-        from .components import HtmlHead
+        from ..components import HtmlHead
 
         title: str = "hello"
         children: XNode
@@ -50,7 +50,7 @@ def test_parse_component():
             ImportFrom(
                 module="components",
                 names=[ast.alias(name="HtmlHead", asname=None)],
-                level=1,
+                level=2,
                 is_lazy=0,
             )
         ],

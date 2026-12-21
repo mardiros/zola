@@ -11,7 +11,7 @@ def root():
 
 @pytest.fixture
 def source_dir(root) -> Path:
-    return root / "tests" / "fixtures"
+    return root / "tests" / "fixtures" / "src"
 
 
 @pytest.fixture()

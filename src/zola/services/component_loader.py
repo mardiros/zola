@@ -38,7 +38,7 @@ def compile_component(
             kw_defaults=[],
             defaults=defaults,
         ),
-        body=[ast.Return(value=ast.Constant(value=definition.template))],
+        body=[ast.Return(value=ast.Constant(value=f"<>{definition.template}</>"))],
         decorator_list=[],
     )
 
@@ -75,7 +75,12 @@ def evaluate_values(
 
 
 class ComponentLoader:
-    def __init__(self, parser: Parser):
+    def __init__(
+        self,
+        parser: Parser,
+        source_dir: Path,
+    ):
+        self.source_dir = source_dir
         self.parser = parser
         self.catalog = Catalog()
         self.loading: set[Path] = set()
@@ -85,7 +90,11 @@ class ComponentLoader:
         for alias in imported.names:
             if imported.module:
                 zolafile = (
-                    path.parents[imported.level - 1]
+                    (
+                        path.parents[imported.level - 1]
+                        if imported.level
+                        else self.source_dir
+                    )
                     / imported.module
                     / (alias.name + ".zola")
                 )
