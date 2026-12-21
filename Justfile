@@ -46,10 +46,10 @@ release major_minor_patch: test && changelog
 
 changelog:
     uv run python scripts/write_changelog.py
-    cat CHANGELOG.rst >> CHANGELOG.rst.new
-    rm CHANGELOG.rst
-    mv CHANGELOG.rst.new CHANGELOG.rst
-    $EDITOR CHANGELOG.rst
+    cat CHANGELOG.md >> CHANGELOG.md.new
+    rm CHANGELOG.md
+    mv CHANGELOG.md.new CHANGELOG.md
+    $EDITOR CHANGELOG.md
 
 publish:
     git commit -am "Release $(uv version --short --no-color)"
