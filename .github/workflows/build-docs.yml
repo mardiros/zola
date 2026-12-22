@@ -40,6 +40,13 @@ jobs:
           public-dir: docs/public
           output-dir: dist
 
+      - name: Upload build artifact
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: zola-docs
+          path: dist/
+
       - name: Upload Pages artifact
         if: ${{ github.event_name != 'pull_request' && !inputs.dry-run }}
         uses: actions/upload-pages-artifact@v4
