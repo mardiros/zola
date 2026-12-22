@@ -1,5 +1,5 @@
 
-name: Doc
+name: "Build the doc"
 
 on:
   pull_request:
@@ -52,21 +52,3 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist/
-
-  deploy:
-    if: ${{ github.event_name != 'pull_request' && !inputs.dry-run }}
-    needs: build
-    runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    permissions:
-      pages: write
-      id-token: write
-
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
