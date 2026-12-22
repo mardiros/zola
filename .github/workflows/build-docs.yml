@@ -25,17 +25,8 @@ permissions:
   contents: read
 
 jobs:
-  pages:
+  build:
     runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
 
     steps:
       - name: Checkout
@@ -44,7 +35,6 @@ jobs:
       - name: Build documentation
         uses: ./
         with:
-          python-version: "3.13"
           install-from-source: true
           source: docs/src
           public-dir: docs/public
@@ -56,7 +46,20 @@ jobs:
         with:
           path: dist/
 
+  deploy:
+    if: ${{ github.event_name != 'pull_request' && !inputs.dry-run }}
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    permissions:
+      pages: write
+      id-token: write
+
+    steps:
       - name: Deploy to GitHub Pages
-        if: ${{ github.event_name != 'pull_request' && !inputs.dry-run }}
         id: deployment
         uses: actions/deploy-pages@v4
