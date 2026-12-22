@@ -1,0 +1,62 @@
+
+name: Doc
+
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "src/**"
+      - "action.yml"
+      - "pyproject.toml"
+      - ".github/workflows/doc.yml"
+
+  workflow_call:
+    inputs:
+      release-version:
+        required: true
+        type: string
+      dry-run:
+        required: true
+        type: boolean
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Build documentation
+        uses: ./
+        with:
+          python-version: "3.13"
+          install-from-source: true
+          source: docs/src
+          public-dir: docs/public
+          output-dir: dist
+
+      - name: Upload Pages artifact
+        if: ${{ github.event_name != 'pull_request' && !inputs.dry-run }}
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/
+
+      - name: Deploy to GitHub Pages
+        if: ${{ github.event_name != 'pull_request' && !inputs.dry-run }}
+        id: deployment
+        uses: actions/deploy-pages@v4
