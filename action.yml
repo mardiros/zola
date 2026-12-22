@@ -1,0 +1,74 @@
+
+name: Zola
+description: Build a static website using Zola
+
+branding:
+  icon: zap
+  color: black
+
+inputs:
+  python-version:
+    description: Python version
+    required: false
+    default: "3.13"
+
+  zola-version:
+    description: Zola PyPI version (empty means latest)
+    required: false
+    default: ""
+
+  install-from-source:
+    description: Install Zola from the action repository source
+    required: false
+    default: "false"
+
+  source:
+    description: Source directory
+    required: false
+    default: src
+
+  public-dir:
+    description: Static assets directory
+    required: false
+    default: public
+
+  output-dir:
+    description: Build output directory
+    required: false
+    default: dist
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install Zola from source
+      if: inputs.install-from-source == 'true'
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+
+    - name: Install Zola from PyPI
+      if: inputs.install-from-source != 'true'
+      shell: bash
+      env:
+        ZOLA_VERSION: ${{ inputs.zola-version }}
+      run: |
+        if [ -n "$ZOLA_VERSION" ]; then
+          python -m pip install "zola-ssg==$ZOLA_VERSION"
+        else
+          python -m pip install zola-ssg
+        fi
+
+    - name: Build website
+      shell: bash
+      env:
+        SOURCE: ${{ inputs.source }}
+        PUBLIC_DIR: ${{ inputs.public-dir }}
+        OUTPUT_DIR: ${{ inputs.output-dir }}
+      run: |
+        zola build "$SOURCE" \
+          --public-dir "$PUBLIC_DIR" \
+          --out-dir "$OUTPUT_DIR"
