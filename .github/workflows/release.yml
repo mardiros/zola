@@ -71,6 +71,15 @@ jobs:
       dry-run: ${{ needs.plan.outputs.dry-run == 'true' }}
       python-version: '3.12'
 
+  build-doc:
+    needs:
+      - plan
+      - unit-tests
+    uses: ./.github/workflows/build-doc.yml
+    with:
+      release-version: ${{ needs.plan.outputs.release_version }}
+      dry-run: ${{ needs.plan.outputs.dry-run == 'true' }}
+
   tests-artifacts:
     needs:
       - plan
@@ -91,3 +100,15 @@ jobs:
     permissions:
       contents: read
       id-token: write
+
+  publish-doc:
+    needs:
+      - plan
+      - build-doc
+    uses: ./.github/workflows/publish-doc.yml
+    with:
+      release-version: ${{ needs.plan.outputs.release_version }}
+      dry-run: ${{ needs.plan.outputs.dry-run == 'true' }}
+    permissions:
+      id-token: write
+      pages: write

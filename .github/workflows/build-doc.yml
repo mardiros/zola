@@ -1,0 +1,54 @@
+
+name: "Build the doc"
+
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "src/**"
+      - "action.yml"
+      - "pyproject.toml"
+      - ".github/workflows/doc.yml"
+
+  workflow_call:
+    inputs:
+      release-version:
+        required: true
+        type: string
+      dry-run:
+        required: true
+        type: boolean
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Build documentation
+        uses: ./
+        with:
+          install-from-source: true
+          source: docs/src
+          public-dir: docs/public
+          output-dir: dist
+
+      - name: Upload build artifact
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: zola-docs
+          path: dist/
+
+      - name: Upload Pages artifact
+        if: ${{ github.event_name != 'pull_request' && !inputs.dry-run }}
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/
