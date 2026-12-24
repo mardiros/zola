@@ -105,6 +105,7 @@ jobs:
     needs:
       - plan
       - build-doc
+      - publish-pypi
     uses: ./.github/workflows/publish-doc.yml
     with:
       release-version: ${{ needs.plan.outputs.release_version }}
