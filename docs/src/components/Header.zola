@@ -1,13 +1,14 @@
 ---
+from zola.builtins import url
 ---
 
 <header class="site-header">
     <a href="/" class="logo">
-        <img src="/statics/zola-wordmark.svg" alt="Zola" width="120"/>
+        <img src={url("/statics/zola-wordmark.svg")} alt="Zola" width="120"/>
     </a>
 
     <nav>
-        <a href="/getting-started.html">Getting started</a>
+        <a href={url("/getting-started.html")}>Getting started</a>
         <a href="https://github.com/">GitHub</a>
     </nav>
 </header>

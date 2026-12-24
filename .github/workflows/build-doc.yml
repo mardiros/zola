@@ -46,6 +46,7 @@ jobs:
         with:
           name: zola-docs
           path: dist/
+          base-path: /zola/
 
       - name: Upload Pages artifact
         if: ${{ github.event_name != 'pull_request' && !inputs.dry-run }}

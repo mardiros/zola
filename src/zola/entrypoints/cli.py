@@ -10,13 +10,14 @@ def build(args: argparse.Namespace) -> int:
     source_dir = Path(args.source).resolve()
     output_dir = Path(args.out_dir).resolve()
     public_dir = Path(args.public_dir).resolve()
+    base_path = args.base_path
 
     if not source_dir.is_dir():
         print(f"Error: source directory does not exist: {source_dir}", file=sys.stderr)
         return 1
 
     try:
-        Renderer(source_dir, output_dir, public_dir).render_dir()
+        Renderer(source_dir, output_dir, public_dir, base_path).render_dir()
     except Exception as exc:  # noqa
         print(f"Build failed: {exc}", file=sys.stderr)
         return 1
@@ -31,6 +32,7 @@ def dev_command(args: argparse.Namespace) -> int:
             source_dir=args.source,
             output_dir=args.out_dir,
             public_dir=args.public_dir,
+            base_path=args.base_path,
             host=args.host,
             port=args.port,
         )
@@ -71,6 +73,12 @@ def create_parser() -> argparse.ArgumentParser:
     )
 
     build_parser.add_argument(
+        "--base-path",
+        default="/",
+        help="Path of the base url (default: /)",
+    )
+
+    build_parser.add_argument(
         "--out-dir",
         default="dist",
         help="Output directory (default: dist)",
@@ -100,6 +108,12 @@ def create_parser() -> argparse.ArgumentParser:
         "--out-dir",
         default="dist",
         help="Output directory (default: dist)",
+    )
+
+    dev_parser.add_argument(
+        "--base-path",
+        default="/",
+        help="Path of the base url (default: /)",
     )
 
     dev_parser.add_argument(

@@ -2,19 +2,23 @@ package := 'zola'
 default_test_suite := 'tests/unittests'
 
 install:
-    uv sync --group dev --group doc
+    uv sync --group dev
 
 update:
-    uv sync --group dev --group doc
+    uv sync --group dev
 
 upgrade:
-    uv sync --group dev --group doc --upgrade
+    uv sync --group dev --upgrade
 
 doc:
-    cd docs && uv run zola dev --out-dir _build
+    cd docs && uv run zola dev --out-dir=_build --base-path=/ .
 
 builddoc:
-    cd docs && uv run zola build --out-dir _build
+    uv run zola build \
+        --public-dir=docs/public \
+        --out-dir docs/_build \
+        --base-path=/zola/ \
+        docs/src
 
 test: lint typecheck unittest
 

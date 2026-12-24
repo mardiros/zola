@@ -1,5 +1,8 @@
 import ast
+import importlib.util
 from collections.abc import Iterator
+from dataclasses import dataclass
+from enum import Enum
 from pathlib import Path
 from types import FunctionType
 from typing import Any
@@ -8,6 +11,19 @@ from xcomponent import Catalog, Markup, XNode
 
 from zola.domain.model import ComponentDefinition, ZolaComponent
 from zola.services.parser import Parser
+
+
+class ImportType(Enum):
+    ZOLA = "zola"
+    PYTHON = "python"
+
+
+@dataclass
+class ImportDefinition:
+    type: ImportType
+    name: str
+    path: Path | None = None
+    obj: Any = None
 
 
 def compile_component(
@@ -86,22 +102,55 @@ class ComponentLoader:
         self.loading: set[Path] = set()
         self.loaded: dict[Path, ZolaComponent] = {}
 
-    def resolve_import(self, path: Path, imported: ast.ImportFrom) -> Iterator[Path]:
+    def resolve_import(
+        self,
+        path: Path,
+        imported: ast.ImportFrom,
+    ) -> Iterator[ImportDefinition]:
         for alias in imported.names:
             if imported.module:
+                base_path = (
+                    path.parents[imported.level - 1]
+                    if imported.level
+                    else self.source_dir
+                )
                 zolafile = (
-                    (
-                        path.parents[imported.level - 1]
-                        if imported.level
-                        else self.source_dir
-                    )
-                    / imported.module
-                    / (alias.name + ".zola")
+                    base_path / imported.module.replace(".", "/") / f"{alias.name}.zola"
                 )
             else:
-                zolafile = path.parent / (alias.name + ".zola")
+                zolafile = path.parent / f"{alias.name}.zola"
 
-            yield zolafile
+            if zolafile.is_file():
+                yield ImportDefinition(
+                    type=ImportType.ZOLA,
+                    name=alias.name,
+                    path=zolafile,
+                )
+                continue
+
+            if imported.module:
+                try:
+                    spec = importlib.util.find_spec(imported.module)
+                    if spec and spec.loader:
+                        module = importlib.util.module_from_spec(spec)
+                        spec.loader.exec_module(module)
+                        obj = getattr(module, alias.name)
+                except (ImportError, ModuleNotFoundError, ValueError):
+                    spec = None
+                    obj = None
+
+            if spec is not None:
+                yield ImportDefinition(
+                    type=ImportType.PYTHON,
+                    name=alias.name,
+                    obj=obj,
+                )
+                continue
+
+            module_name = (
+                f"{imported.module}.{alias.name}" if imported.module else alias.name
+            )
+            raise ImportError(f"Cannot resolve import '{module_name}' from '{path}'")
 
     def register(self, path: Path, definition: ComponentDefinition) -> ZolaComponent:
         component_name = path.name.rstrip(".zola")
@@ -117,6 +166,12 @@ class ComponentLoader:
             fn=xcomponent,
             context=evaluate_values(definition, namespace),
         )
+
+    def load_python(self, name: str, obj: Any):
+        if callable(obj):
+            self.catalog.function(name)(obj)
+        else:
+            raise NotImplementedError
 
     def load(self, path: Path) -> ZolaComponent:
         path = path.resolve()
@@ -134,7 +189,12 @@ class ComponentLoader:
         for imported in definition.imports:
             dependencies = self.resolve_import(path, imported)
             for dep in dependencies:
-                self.load(dep)
+                match dep.type:
+                    case ImportType.PYTHON:
+                        self.load_python(dep.name, dep.obj)
+                    case ImportType.ZOLA:
+                        assert dep.path
+                        self.load(dep.path)
 
         component = self.register(path, definition)
 
