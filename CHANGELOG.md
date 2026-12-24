@@ -1,3 +1,6 @@
+## 0.0.7  - Released on 2026-12-24
+* Fix doc generation. 
+
 ## 0.0.6  - Released on 2026-12-24
 * Add a --base-path args
 * Add import of python functions.
