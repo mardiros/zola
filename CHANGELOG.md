@@ -1,3 +1,7 @@
+## 0.0.6  - Released on 2026-12-24
+* Add a --base-path args
+* Add import of python functions.
+
 ## 0.0.5  - Released on 2026-12-24
 * Add github action to publish on github pages. 
 
