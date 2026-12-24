@@ -4,15 +4,15 @@
 <aside class="sidebar">
     <nav>
         <h3>Introduction</h3>
-        <a href="/">Overview</a>
-        <a href="/getting-started.html">Getting started</a>
+        <a href={url("/")}>Overview</a>
+        <a href={url("/getting-started.html")}>Getting started</a>
 
         <h3>Core concepts</h3>
-        <a href="/concepts/components.html">Components</a>
-        <a href="/concepts/pages.html">Pages</a>
+        <a href={url("/concepts/components.html")}>Components</a>
+        <a href={url("/concepts/pages.html")}>Pages</a>
 
         <h3>Cli Reference</h3>
-        <a href="/cli/build.html">zola build</a>
-        <a href="/cli/dev.html">zola dev</a>
+        <a href={url("/cli/build.html")}>zola build</a>
+        <a href={url("/cli/dev.html")}>zola dev</a>
     </nav>
 </aside>

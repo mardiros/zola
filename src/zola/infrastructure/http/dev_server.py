@@ -19,6 +19,7 @@ def run_dev(
     source_dir: Path | str = "src",
     output_dir: Path | str = "dist",
     public_dir: Path | str = "dist",
+    base_path: str = "/",
     host: str = "127.0.0.1",
     port: int = 8000,
 ) -> None:
@@ -29,7 +30,7 @@ def run_dev(
     if not source_dir.is_dir():
         raise NotADirectoryError(source_dir)
 
-    renderer = Renderer(source_dir, output_dir, public_dir)
+    renderer = Renderer(source_dir, output_dir, public_dir, base_path)
 
     def build() -> None:
         print("\nBuilding...")

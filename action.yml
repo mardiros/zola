@@ -37,6 +37,11 @@ inputs:
     required: false
     default: dist
 
+  base-path:
+    description: path of the base url
+    required: false
+    default: /
+
 runs:
   using: composite
   steps:
@@ -66,9 +71,12 @@ runs:
       shell: bash
       env:
         SOURCE: ${{ inputs.source }}
+        BASE_PATH: ${{ inputs.base-path }}
         PUBLIC_DIR: ${{ inputs.public-dir }}
         OUTPUT_DIR: ${{ inputs.output-dir }}
       run: |
-        zola build "$SOURCE" \
-          --public-dir "$PUBLIC_DIR" \
-          --out-dir "$OUTPUT_DIR"
+        zola build \
+          --base-path="$BASE_PATH" \
+          --public-dir="$PUBLIC_DIR" \
+          --out-dir="$OUTPUT_DIR" \
+           "$SOURCE"

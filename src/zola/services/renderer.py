@@ -1,6 +1,7 @@
 import shutil
 from pathlib import Path
 
+from zola.registry import settings
 from zola.services.component_loader import ComponentLoader
 from zola.services.parser import Parser
 
@@ -11,12 +12,14 @@ class Renderer:
         source_dir: Path | str = "src",
         output_dir: Path | str = "dist",
         public_dir: Path | str = "public",
+        base_path: str = "/",
     ) -> None:
         self.source_dir = Path(source_dir).resolve()
         self.output_dir = Path(output_dir).resolve()
         self.public_dir = Path(public_dir).resolve()
         self.parser = Parser()
         self.loader = ComponentLoader(self.parser, self.source_dir)
+        settings.base_path = base_path
 
     def render_file(self, path: Path | str) -> str:
         """Render a zola page."""
