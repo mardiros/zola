@@ -5,23 +5,22 @@ import pytest
 from zola.services.renderer import Renderer
 
 
-def test_reset(source_dir: Path, public_dir: Path, tmp_path: Path):
-    renderer = Renderer(
+@pytest.fixture
+def renderer(source_dir: Path, public_dir: Path, tmp_path: Path):
+    return Renderer(
         source_dir,
         output_dir=tmp_path,
         public_dir=public_dir,
     )
+
+
+def test_reset(renderer: Renderer):
     loader = renderer.loader
     renderer.reset()
     assert loader != renderer.loader
 
 
-def test_render_dir(source_dir: Path, public_dir: Path, tmp_path: Path):
-    renderer = Renderer(
-        source_dir,
-        output_dir=tmp_path,
-        public_dir=public_dir,
-    )
+def test_render_dir(renderer: Renderer, tmp_path: Path):
     renderer.render_dir()
 
     assert (tmp_path / "style.css").is_file()
@@ -86,3 +85,13 @@ def test_render_out_in_public(source_dir: Path, public_dir: Path):
     with pytest.raises(ValueError) as ctx:
         renderer.render_dir()
     assert str(ctx.value) == "Output directory cannot be inside public directory"
+
+
+@pytest.mark.parametrize(
+    "template,expected", [pytest.param("markdown.zola", "<h1>Hello world !</h1>\n")]
+)
+def test_render_markdown(
+    renderer: Renderer, template: str, expected: str, source_dir: Path
+):
+    output = renderer.render_file(source_dir / "pages" / template)
+    assert output == expected

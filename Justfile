@@ -11,7 +11,7 @@ upgrade:
     uv sync --group dev --upgrade
 
 doc:
-    cd docs && uv run zola dev --out-dir=_build --base-path=/ .
+    cd docs && uv run zola dev --out-dir=_build --base-path=/ src
 
 builddoc:
     uv run zola build \

@@ -4,6 +4,7 @@ from zola.registry import settings
 
 
 def url(path: str) -> str:
+    """Normalize the given path using the base_path."""
     if path.startswith(("http://", "https://", "mailto:", "#")):
         return path
 

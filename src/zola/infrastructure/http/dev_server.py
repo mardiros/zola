@@ -38,6 +38,8 @@ def run_dev(
             renderer.reset()
             renderer.render_dir()
             print("Build completed.")
+        except NotADirectoryError as exc:
+            print(f"Build failed: not a directory {exc}")
         except Exception as exc:  # noqa
             print(f"Build failed: {exc}")
 

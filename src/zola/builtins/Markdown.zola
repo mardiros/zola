@@ -1,0 +1,7 @@
+---
+from zola.builtins.markdown import markdown_to_markup
+
+children: str
+---
+
+{markdown_to_markup(children)}

@@ -1,5 +1,6 @@
 ---
 from layouts import Layout
+from zola.builtins import Markdown
 
 title = "Documentation"
 description = "Welcome to Zola documentation."
@@ -7,16 +8,15 @@ description = "Welcome to Zola documentation."
 
 <Layout title={title} description={description}>
     <section class="hero">
-        <h1>Build websites with Python.</h1>
+        <Markdown>
+            # Build static websites with Python
 
-        <p>
+
             Zola is a modern static site generator inspired by Astro,
             powered by Python and XComponent.
-        </p>
 
-        <a href="/getting-started.html">
-            Get started
-        </a>
+            [Getting started](/getting-started.html)
+        </Markdown>
     </section>
 
     <section>
