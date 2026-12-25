@@ -1,6 +1,6 @@
 [project]
 name = "zola-ssg"
-version = "0.0.7"
+version = "0.0.8"
 description = "Yet another website generator"
 readme = "README.md"
 authors = [
