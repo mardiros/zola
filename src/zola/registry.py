@@ -1,3 +1,7 @@
+"""
+Used to store all the rendering options, we can override using cli command,
+maybe a configuration file later.
+"""
 from dataclasses import dataclass, field
 
 
@@ -8,3 +12,4 @@ class _Settings:
 
 
 settings = _Settings()
+"""Settings singleton."""
