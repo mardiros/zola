@@ -65,8 +65,6 @@ def test_component_circular_import(broken_dir, html_equals: Any):
     assert (
         str(ctx.value)
         == f"Circular dependency: {broken_dir}/circular_import2.zola and {broken_dir}/circular_import.zola"
-        or
-        str(ctx.value)
+        or str(ctx.value)
         == f"Circular dependency: {broken_dir}/circular_import.zola and {broken_dir}/circular_import2.zola"
-
     )
