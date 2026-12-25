@@ -7,11 +7,18 @@ from time import sleep
 from zola.services.renderer import Renderer
 
 
-def snapshot(source_dir: Path) -> dict[Path, tuple[int, int]]:
+def snapshot(source_dir: Path, public_dir: Path) -> dict[Path, tuple[int, int]]:
     return {
-        file: (file.stat().st_mtime_ns, file.stat().st_size)
-        for file in source_dir.rglob("*")
-        if file.is_file()
+        **{
+            file: (file.stat().st_mtime_ns, file.stat().st_size)
+            for file in source_dir.rglob("*")
+            if file.is_file()
+        },
+        **{
+            file: (file.stat().st_mtime_ns, file.stat().st_size)
+            for file in public_dir.rglob("*")
+            if file.is_file()
+        },
     }
 
 
@@ -38,6 +45,8 @@ def run_dev(
             renderer.reset()
             renderer.render_dir()
             print("Build completed.")
+        except NotADirectoryError as exc:
+            print(f"Build failed: not a directory {exc}")
         except Exception as exc:  # noqa
             print(f"Build failed: {exc}")
 
@@ -57,13 +66,13 @@ def run_dev(
     print(f"Development server running at http://{host}:{port}")
     print("Watching for file changes...")
 
-    previous_snapshot = snapshot(source_dir)
+    previous_snapshot = snapshot(source_dir, public_dir)
 
     try:
         while True:
             sleep(0.5)
 
-            current_snapshot = snapshot(source_dir)
+            current_snapshot = snapshot(source_dir, public_dir)
 
             if current_snapshot != previous_snapshot:
                 previous_snapshot = current_snapshot

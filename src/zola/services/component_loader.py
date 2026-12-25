@@ -128,6 +128,8 @@ class ComponentLoader:
                 )
                 continue
 
+            module = None
+            zolafile = None
             if imported.module:
                 try:
                     spec = importlib.util.find_spec(imported.module)
@@ -138,6 +140,19 @@ class ComponentLoader:
                 except (ImportError, ModuleNotFoundError, ValueError):
                     spec = None
                     obj = None
+                except AttributeError:
+                    spec = None
+                    obj = None
+                    if module and module.__file__:
+                        # we can load zola component from python package.
+                        zolafile = Path(module.__file__).parent / f"{alias.name}.zola"
+                        if zolafile.is_file():
+                            yield ImportDefinition(
+                                type=ImportType.ZOLA,
+                                name=alias.name,
+                                path=zolafile,
+                            )
+                            continue
 
             if spec is not None:
                 yield ImportDefinition(

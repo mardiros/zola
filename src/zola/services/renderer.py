@@ -23,6 +23,7 @@ class Renderer:
 
     def render_file(self, path: Path) -> str:
         """Render a zola page."""
+        # print(f"Rendering {path}")
         page = self.loader.load(path)
         return page()
 

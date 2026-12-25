@@ -1,0 +1,7 @@
+---
+from zola.builtins import Markdown
+---
+
+<Markdown>
+    # Hello world !
+</Markdown>
