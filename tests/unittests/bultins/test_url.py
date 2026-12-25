@@ -15,6 +15,7 @@ from zola.builtins import url
         pytest.param("", "https://foo/", "https://foo/", id="https"),
         pytest.param("", "http://foo/", "http://foo/", id="http"),
         pytest.param("", "mailto://", "mailto://", id="mail"),
+        pytest.param("/", "zolafile.zola", "/zolafile.html", id=".zola"),
     ],
 )
 def test_url(path: str, expected: str):
