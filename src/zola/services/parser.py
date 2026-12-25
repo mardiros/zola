@@ -5,7 +5,7 @@ from zola.domain.model import ComponentDefinition
 
 
 def split_codefence(source: str) -> tuple[str, str]:
-    parts = source.split("---", maxsplit=2)
+    parts = source.split("---\n", maxsplit=2)
     if len(parts) != 3:
         raise SyntaxError("Missing code fence.")
 
@@ -13,7 +13,7 @@ def split_codefence(source: str) -> tuple[str, str]:
 
 
 class Parser:
-    def parse_component(self, source: str) -> ComponentDefinition:
+    def parse_component(self, source: str, filename="<zola>") -> ComponentDefinition:
         source, template = split_codefence(source)
         tree = ast.parse(source)
 
@@ -22,12 +22,22 @@ class Parser:
         values = {}
 
         for node in tree.body:
+            line = ast.get_source_segment(source, node)
+
             if isinstance(node, ast.ImportFrom):
                 imports.append(node)
 
             elif isinstance(node, ast.AnnAssign):
                 if not isinstance(node.target, ast.Name):
-                    raise SyntaxError("Expected a simple variable declaration")  # noqa
+                    raise SyntaxError(
+                        "Expected a simple variable declaration",
+                        (
+                            filename,
+                            node.lineno,
+                            node.col_offset + 1,
+                            line,
+                        ),
+                    )
 
                 name = node.target.id
 
@@ -38,7 +48,15 @@ class Parser:
 
             elif isinstance(node, ast.Assign):
                 if len(node.targets) != 1 or not isinstance(node.targets[0], ast.Name):
-                    raise SyntaxError("Expected a simple variable assignment")
+                    raise SyntaxError(
+                        "Expected a simple variable assignment",
+                        (
+                            filename,
+                            node.lineno,
+                            node.col_offset + 1,
+                            line,
+                        ),
+                    )
 
                 name = node.targets[0].id
                 parameters[name] = ast.Name(id="Any", ctx=ast.Load())
@@ -54,4 +72,4 @@ class Parser:
         )
 
     def parse_component_file(self, path: Path) -> ComponentDefinition:
-        return self.parse_component(path.read_text())
+        return self.parse_component(path.read_text(), str(path))

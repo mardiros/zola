@@ -21,15 +21,10 @@ class Renderer:
         self.loader = ComponentLoader(self.parser, self.source_dir)
         settings.base_path = base_path
 
-    def render_file(self, path: Path | str) -> str:
+    def render_file(self, path: Path) -> str:
         """Render a zola page."""
-        try:
-            if not isinstance(path, Path):
-                path = Path(path)
-            page = self.loader.load(path)
-            return page()
-        except Exception as exc:  # noqa
-            raise SyntaxError(f"{path}: {exc}")
+        page = self.loader.load(path)
+        return page()
 
     def reset(self) -> None:
         self.loader = ComponentLoader(self.parser, self.source_dir)
@@ -50,10 +45,18 @@ class Renderer:
             raise ValueError("Output directory cannot be inside source directory")
 
         if (
+            self.public_dir == self.source_dir
+            or self.source_dir in self.public_dir.parents
+        ):
+            raise ValueError("Public directory cannot be inside source directory")
+        if self.public_dir in self.source_dir.parents:
+            raise ValueError("Source directory cannot be inside public directory")
+
+        if (
             self.output_dir == self.public_dir
             or self.public_dir in self.output_dir.parents
         ):
-            raise ValueError("Output directory cannot contain public directory")
+            raise ValueError("Output directory cannot be inside public directory")
 
         if self.output_dir.exists():
             shutil.rmtree(self.output_dir)

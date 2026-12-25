@@ -1,9 +1,11 @@
 ---
 from ...components import Layout
+from zola.builtins import url
 
 title = "Hello Zola"
 ---
 
 <Layout title={title}>
+    <a href={url("/")}>Home</a>
     <p>Welcome from subpage</p>
 </Layout>

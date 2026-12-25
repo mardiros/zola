@@ -15,6 +15,11 @@ def source_dir(root) -> Path:
 
 
 @pytest.fixture
+def broken_dir(root) -> Path:
+    return root / "tests" / "fixtures" / "broken_example"
+
+
+@pytest.fixture
 def public_dir(root) -> Path:
     return root / "tests" / "fixtures" / "public"
 

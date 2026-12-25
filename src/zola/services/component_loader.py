@@ -180,7 +180,10 @@ class ComponentLoader:
             return self.loaded[path]
 
         if path in self.loading:
-            raise ImportError(f"Circular dependency: {path}")
+            pathlist = list(map(str, self.loading))
+            pathlast = pathlist.pop()
+            paths = ", ".join(pathlist)
+            raise ImportError(f"Circular dependency: {paths} and {pathlast}")
 
         self.loading.add(path)
 

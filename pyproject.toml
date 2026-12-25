@@ -27,10 +27,14 @@ zola = "zola.entrypoints.cli:main"
 includes = ["src", "CHANGELOG.md"]
 excludes = ["tests"]
 
+[tool.ruff.lint]
+ignore = ["TRY004"]
+
 [tool.coverage.report]
 exclude_lines = [
     "if TYPE_CHECKING:",
     "except ImportError:",
+    "raise NotImplementedError",
     "\\s+\\.\\.\\.$",
     "# coverage: ignore",
 ]
