@@ -6,6 +6,7 @@ dist/
 wheels/
 docs/_build/
 *.egg-info
+.coverage
 
 # Virtual environments
 .venv
