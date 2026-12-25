@@ -16,7 +16,7 @@ def test_markdown():
     assert str(html) == "<h1>hello world!</h1>\n"
 
 
-@mock.patch("zola.builtins.markdown.format_html", None)
+@mock.patch("zola.builtins.markdown.comrak", None)
 def test_importerror():
     with pytest.raises(ImportError) as ctx:
         markdown_to_markup("")

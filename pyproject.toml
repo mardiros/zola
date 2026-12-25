@@ -12,13 +12,13 @@ dependencies = [
 ]
 [project.optional-dependencies]
 markdown = [
-    "comrak-ext>=0.2.8,<1",
+    "comrak>=0.0.16,<1",
 ]
 
 [dependency-groups]
 dev = [
     "beautifulsoup4>=4.15.0",
-    "comrak-ext>=0.2.8",
+    "comrak>=0.0.16,<1",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.8",

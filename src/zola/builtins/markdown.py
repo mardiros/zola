@@ -1,19 +1,23 @@
 import textwrap
 
+from zola.builtins import url
+
 try:
-    from comrak import format_html, parse_document
+    import comrak
 except ImportError:
-    format_html = parse_document = None
+    comrak = None
 from xcomponent import Markup
 
 
 def markdown_to_markup(text: str) -> Markup:
     """Format the given markdown markup to html markup."""
-    if parse_document is None or format_html is None:
+    if comrak is None:
         raise ImportError(
             "Markdown features requires the optional markdown depencencies. "
             "Install 'zola[markdown]' in your project."
         )
-    doc = parse_document(textwrap.dedent(text))
-    html = format_html(doc)
+    text = textwrap.dedent(text)
+    opts = comrak.ExtensionOptions()
+    opts.link_url_rewriter = url
+    html = comrak.render_markdown(text, opts)
     return Markup(html)
