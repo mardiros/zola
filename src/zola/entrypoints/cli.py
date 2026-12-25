@@ -1,9 +1,34 @@
+"""Command line interface."""
 import argparse
 import sys
 from pathlib import Path
 
 from zola.infrastructure.http.dev_server import run_dev
 from zola.services.renderer import Renderer
+
+
+def set_builder_settings(parser: argparse.ArgumentParser):
+    parser.add_argument(
+        "--public-dir",
+        default="public",
+        help="Directory containing static assets (default: public)",
+    )
+    parser.add_argument(
+        "--base-path",
+        default="/",
+        help="Path of the base url (default: /)",
+    )
+    parser.add_argument(
+        "--out-dir",
+        default="dist",
+        help="Output directory (default: dist)",
+    )
+    parser.add_argument(
+        "source",
+        nargs="?",
+        default="src",
+        help="Source directory (default: src)",
+    )
 
 
 def build(args: argparse.Namespace) -> int:
@@ -58,77 +83,25 @@ def create_parser() -> argparse.ArgumentParser:
         "build",
         help="Build the website",
     )
-
-    build_parser.add_argument(
-        "source",
-        nargs="?",
-        default="src",
-        help="Source directory (default: src)",
-    )
-
-    build_parser.add_argument(
-        "--public-dir",
-        default="public",
-        help="Directory containing static assets (default: public)",
-    )
-
-    build_parser.add_argument(
-        "--base-path",
-        default="/",
-        help="Path of the base url (default: /)",
-    )
-
-    build_parser.add_argument(
-        "--out-dir",
-        default="dist",
-        help="Output directory (default: dist)",
-    )
-
+    set_builder_settings(build_parser)
     build_parser.set_defaults(func=build)
 
     dev_parser = subparsers.add_parser(
         "dev",
         help="Start development server",
     )
-
-    dev_parser.add_argument(
-        "source",
-        nargs="?",
-        default="src",
-        help="Source directory (default: src)",
-    )
-
-    dev_parser.add_argument(
-        "--public-dir",
-        default="public",
-        help="Directory containing static assets (default: public)",
-    )
-
-    dev_parser.add_argument(
-        "--out-dir",
-        default="dist",
-        help="Output directory (default: dist)",
-    )
-
-    dev_parser.add_argument(
-        "--base-path",
-        default="/",
-        help="Path of the base url (default: /)",
-    )
-
     dev_parser.add_argument(
         "--host",
         default="127.0.0.1",
         help="Development server host",
     )
-
     dev_parser.add_argument(
         "--port",
         type=int,
         default=8000,
         help="Development server port",
     )
-
+    set_builder_settings(dev_parser)
     dev_parser.set_defaults(func=dev_command)
 
     return parser
