@@ -4,12 +4,11 @@ from . import HtmlHead
 title: str
 children: XNode
 ---
-<>
-    <!DOCTYPE html>
-    <html>
-        <HtmlHead title={title}/>
-        <body>
-            {children}
-        </body>
-    </html>
-</>
+
+<!DOCTYPE html>
+<html>
+    <HtmlHead title={title}/>
+    <body>
+        {children}
+    </body>
+</html>

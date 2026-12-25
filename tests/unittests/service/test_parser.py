@@ -79,15 +79,13 @@ def test_parse_component_file(source_dir: Path):
         component.template
         == textwrap.dedent(
             """
-            <>
-                <!DOCTYPE html>
-                <html>
-                    <HtmlHead title={title}/>
-                    <body>
-                        {children}
-                    </body>
-                </html>
-            </>
+            <!DOCTYPE html>
+            <html>
+                <HtmlHead title={title}/>
+                <body>
+                    {children}
+                </body>
+            </html>
             """
         ).strip()
     )
