@@ -1,0 +1,40 @@
+---
+from layouts import Layout
+
+title = "builtins"
+description = "builtins - API References."
+---
+
+<Layout title={title} description={description}>
+    <h1>Build</h1>
+
+    <p>
+        Zola comes with few functions and components tha can be used from any project.
+    </p>
+
+    <h2>URL</h2>
+
+    URL should be generated
+
+    <pre><code>---
+from zola.builtins import url
+---
+
+{'<a href={url("/path/to/file.zola")}>Link</a>'}
+
+</code></pre>
+
+    <h2>Markdown</h2>
+
+    Write inline markdown using the Markdown zola component.
+
+    <pre><code>---
+from zola.builtins import Markdown
+---
+
+{"<Markdown>"}
+    # Build static websites with Python
+{"</Markdown>"}
+</code></pre>
+
+</Layout>

@@ -15,11 +15,12 @@ from zola.builtins import url
             Documentation
             </summary>
             <div class="dropdown-menu">
-                <a href={url("/getting-started.html")}>Getting started</a>
-                <a href={url("/concepts/components.html")}>Components</a>
-                <a href={url("/concepts/pages.html")}>Pages</a>
-                <a href={url("/cli/build.html")}>zola build</a>
-                <a href={url("/cli/dev.html")}>zola dev</a>
+                <a href={url("/getting-started.zola")}>Getting started</a>
+                <a href={url("/concepts/components.zola")}>Components</a>
+                <a href={url("/concepts/pages.zola")}>Pages</a>
+                <a href={url("/api/builtins.zola")}>api references</a>
+                <a href={url("/cli/build.zola")}>zola build</a>
+                <a href={url("/cli/dev.zola")}>zola dev</a>
                 <a href="https://github.com/mardiros/zola">GitHub</a>
             </div>
         </details>
