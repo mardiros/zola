@@ -3,11 +3,11 @@ from pathlib import Path
 from zola.services.renderer import Renderer
 
 
-def test_render_dir(root, source_dir: Path, tmp_path: Path):
+def test_render_dir(source_dir: Path, public_dir: Path, tmp_path: Path):
     renderer = Renderer(
         source_dir,
         output_dir=tmp_path,
-        public_dir=root / "tests" / "fixtures" / "public",
+        public_dir=public_dir,
     )
     renderer.render_dir()
 

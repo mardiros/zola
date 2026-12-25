@@ -14,6 +14,11 @@ def source_dir(root) -> Path:
     return root / "tests" / "fixtures" / "src"
 
 
+@pytest.fixture
+def public_dir(root) -> Path:
+    return root / "tests" / "fixtures" / "public"
+
+
 @pytest.fixture()
 def soup():
     def bsoup(html: str):

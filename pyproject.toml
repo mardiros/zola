@@ -27,6 +27,17 @@ zola = "zola.entrypoints.cli:main"
 includes = ["src", "CHANGELOG.md"]
 excludes = ["tests"]
 
+[tool.coverage.report]
+exclude_lines = [
+    "if TYPE_CHECKING:",
+    "except ImportError:",
+    "\\s+\\.\\.\\.$",
+    "# coverage: ignore",
+]
+omit = [
+    "src/zola/infrastructure/http/dev_server.py",
+]
+
 [build-system]
 requires = ["pdm-backend"]
 build-backend = "pdm.backend"

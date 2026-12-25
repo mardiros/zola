@@ -11,10 +11,6 @@ class ComponentDefinition:
     values: dict[str, ast.expr]
     template: str
 
-    @property
-    def is_component(self) -> bool:
-        return any(name not in self.values for name in self.parameters)
-
 
 @dataclass
 class ZolaComponent:
