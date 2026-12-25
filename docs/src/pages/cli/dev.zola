@@ -5,7 +5,7 @@ title = "zola dev"
 description = "Start a local development server with automatic rebuilds."
 ---
 
-<Layout title="{title}" description="{description}">
+<Layout title={title} description="{description}">
     <h1>zola dev</h1>
 
     <p>The <code>zola dev</code> command starts a local development server for your Zola website.</p>

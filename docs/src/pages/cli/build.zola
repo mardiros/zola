@@ -1,7 +1,7 @@
 ---
 from layouts import Layout
 
-title = "Build"
+title = "zola build"
 description = "Build your Zola website into static HTML files."
 ---
 
