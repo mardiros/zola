@@ -3,12 +3,36 @@ from zola.builtins import url
 ---
 
 <header class="site-header">
-    <a href="/" class="logo">
+    <a href={url("/")} class="logo">
         <img src={url("/statics/zola-wordmark.svg")} alt="Zola" width="120"/>
     </a>
 
-    <nav>
-        <a href={url("/getting-started.html")}>Getting started</a>
-        <a href="https://github.com/">GitHub</a>
+    <nav class="site-nav">
+        <details class="nav-dropdown">
+            <summary>
+                <img src={url("/statics/hamburger.svg")} width="24" height="24"
+                    class="hamburger-icon"/>
+            Documentation
+            </summary>
+            <div class="dropdown-menu">
+                <a href={url("/getting-started.html")}>Getting started</a>
+                <a href={url("/concepts/components.html")}>Components</a>
+                <a href={url("/concepts/pages.html")}>Pages</a>
+                <a href={url("/cli/build.html")}>zola build</a>
+                <a href={url("/cli/dev.html")}>zola dev</a>
+                <a href="https://github.com/mardiros/zola">GitHub</a>
+            </div>
+        </details>
     </nav>
 </header>
+
+
+<script>
+const nav = document.querySelector(".nav-dropdown");
+
+document.addEventListener("click", (event) => {
+    if (!event.target.closest(".site-header")) {
+      nav.open = false;
+    }
+});
+</script>
