@@ -1,0 +1,6 @@
+---
+from foo.bar import baz
+
+---
+
+{baz()}

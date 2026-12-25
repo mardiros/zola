@@ -31,6 +31,7 @@ excludes = ["tests"]
 exclude_lines = [
     "if TYPE_CHECKING:",
     "except ImportError:",
+    "raise NotImplementedError",
     "\\s+\\.\\.\\.$",
     "# coverage: ignore",
 ]

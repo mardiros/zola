@@ -1,5 +1,7 @@
 from typing import Any
 
+import pytest
+
 from src.zola.services.parser import Parser
 from zola.services.component_loader import ComponentLoader
 
@@ -36,7 +38,35 @@ def test_component_loader_traverse_path(source_dir, html_equals: Any):
                 <title>Hello Zola</title>
                 <meta name="description" content=""/>
             </head>
-            <body><p>Welcome from subpage</p></body>
+            <body><a href="/">Home</a><p>Welcome from subpage</p></body>
         </html>
         """,
+    )
+
+
+def test_component_import_error(broken_dir, html_equals: Any):
+    parser = Parser()
+    loader = ComponentLoader(parser, broken_dir)
+    with pytest.raises(ImportError) as ctx:
+        loader.load(broken_dir / "broken_import.zola")
+
+    assert (
+        str(ctx.value)
+        == f"Cannot resolve import 'foo.bar.baz' from '{broken_dir / 'broken_import.zola'}'"
+    )
+
+
+def test_component_circular_import(broken_dir, html_equals: Any):
+    parser = Parser()
+    loader = ComponentLoader(parser, broken_dir)
+    with pytest.raises(ImportError) as ctx:
+        loader.load(broken_dir / "circular_import.zola")
+
+    assert (
+        str(ctx.value)
+        == f"Circular dependency: {broken_dir}/circular_import2.zola and {broken_dir}/circular_import.zola"
+        or
+        str(ctx.value)
+        == f"Circular dependency: {broken_dir}/circular_import.zola and {broken_dir}/circular_import2.zola"
+
     )
