@@ -17,6 +17,10 @@ class ZolaComponent:
     fn: Callable[..., str]
     context: dict[str, Any]
 
+    @property
+    def route_name(self) -> str | None:
+        return self.context.get("route_name")
+
     def __call__(self) -> str:
         """
         Generate webpage

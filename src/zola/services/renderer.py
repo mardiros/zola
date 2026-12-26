@@ -1,7 +1,8 @@
 import shutil
 from pathlib import Path
 
-from zola.registry import settings
+from zola.domain.model import ZolaComponent
+from zola.registry import page_registry, settings
 from zola.services.component_loader import ComponentLoader
 from zola.services.parser import Parser
 
@@ -18,17 +19,18 @@ class Renderer:
         self.output_dir = Path(output_dir).resolve()
         self.public_dir = Path(public_dir).resolve()
         self.parser = Parser()
-        self.loader = ComponentLoader(self.parser, self.source_dir)
+        self.loader = ComponentLoader(self.parser, self.source_dir, page_registry)
         settings.base_path = base_path
+        self.pages: dict[Path, ZolaComponent] = {}
 
-    def render_file(self, path: Path) -> str:
+    def load(self, path: Path) -> ZolaComponent:
         """Render a zola page."""
-        # print(f"Rendering {path}")
-        page = self.loader.load(path)
-        return page()
+        self.pages[path] = self.loader.load(path)
+        return self.pages[path]
 
     def reset(self) -> None:
-        self.loader = ComponentLoader(self.parser, self.source_dir)
+        page_registry.reset()
+        self.loader = ComponentLoader(self.parser, self.source_dir, page_registry)
 
     def render_dir(
         self,
@@ -64,16 +66,17 @@ class Renderer:
 
         self.output_dir.mkdir(parents=True)
 
-        # Render pages
+        # Load pages/components
         for file in sorted(pages_dir.rglob("*.zola")):
+            self.load(file)
+
+        # Render pages
+        for file, page in self.pages.items():
             relative_path = file.relative_to(pages_dir)
             output_path = (self.output_dir / relative_path).with_suffix(".html")
 
             output_path.parent.mkdir(parents=True, exist_ok=True)
-            output_path.write_text(
-                self.render_file(file),
-                encoding="utf-8",
-            )
+            output_path.write_text(page(), encoding="utf-8")
 
         # Copy public assets
         if self.public_dir.is_dir():

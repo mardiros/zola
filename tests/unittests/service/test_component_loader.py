@@ -3,12 +3,19 @@ from typing import Any
 import pytest
 
 from src.zola.services.parser import Parser
+from zola.registry import Settings
 from zola.services.component_loader import ComponentLoader
+from zola.services.page_registry import PageRegistry
 
 
-def test_component_loader(source_dir, html_equals: Any):
+@pytest.fixture
+def page_registry():
+    return PageRegistry(Settings())
+
+
+def test_component_loader(source_dir, page_registry: PageRegistry, html_equals: Any):
     parser = Parser()
-    loader = ComponentLoader(parser, source_dir)
+    loader = ComponentLoader(parser, source_dir, page_registry)
     page = loader.load(source_dir / "pages" / "hello_world.zola")
     assert html_equals(
         page(),
@@ -25,9 +32,11 @@ def test_component_loader(source_dir, html_equals: Any):
     )
 
 
-def test_component_loader_traverse_path(source_dir, html_equals: Any):
+def test_component_loader_traverse_path(
+    source_dir, page_registry: PageRegistry, html_equals: Any
+):
     parser = Parser()
-    loader = ComponentLoader(parser, source_dir)
+    loader = ComponentLoader(parser, source_dir, page_registry)
     page = loader.load(source_dir / "pages" / "subpage" / "index.zola")
     assert html_equals(
         page(),
@@ -44,9 +53,11 @@ def test_component_loader_traverse_path(source_dir, html_equals: Any):
     )
 
 
-def test_component_import_error(broken_dir, html_equals: Any):
+def test_component_import_error(
+    broken_dir, page_registry: PageRegistry, html_equals: Any
+):
     parser = Parser()
-    loader = ComponentLoader(parser, broken_dir)
+    loader = ComponentLoader(parser, broken_dir, page_registry)
     with pytest.raises(ImportError) as ctx:
         loader.load(broken_dir / "broken_import.zola")
 
@@ -56,9 +67,11 @@ def test_component_import_error(broken_dir, html_equals: Any):
     )
 
 
-def test_component_circular_import(broken_dir, html_equals: Any):
+def test_component_circular_import(
+    broken_dir, page_registry: PageRegistry, html_equals: Any
+):
     parser = Parser()
-    loader = ComponentLoader(parser, broken_dir)
+    loader = ComponentLoader(parser, broken_dir, page_registry)
     with pytest.raises(ImportError) as ctx:
         loader.load(broken_dir / "circular_import.zola")
 

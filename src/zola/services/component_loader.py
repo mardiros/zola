@@ -10,6 +10,7 @@ from typing import Any
 from xcomponent import Catalog, Markup, XNode
 
 from zola.domain.model import ComponentDefinition, ZolaComponent
+from zola.services.page_registry import PageRegistry
 from zola.services.parser import Parser
 
 
@@ -91,16 +92,13 @@ def evaluate_values(
 
 
 class ComponentLoader:
-    def __init__(
-        self,
-        parser: Parser,
-        source_dir: Path,
-    ):
+    def __init__(self, parser: Parser, source_dir: Path, page_registry: PageRegistry):
         self.source_dir = source_dir
         self.parser = parser
         self.catalog = Catalog()
         self.loading: set[Path] = set()
         self.loaded: dict[Path, ZolaComponent] = {}
+        self.page_registry = page_registry
 
     def resolve_import(
         self,
@@ -215,6 +213,11 @@ class ComponentLoader:
                         self.load(dep.path)
 
         component = self.register(path, definition)
+        if component.route_name:
+            relative_path = path.relative_to(self.source_dir / "pages")
+            urlpath = "/" + relative_path.with_suffix(".html").as_posix()
+
+            self.page_registry.register(component.route_name, urlpath)
 
         self.loading.remove(path)
         self.loaded[path] = component

@@ -93,5 +93,5 @@ def test_render_out_in_public(source_dir: Path, public_dir: Path):
 def test_render_markdown(
     renderer: Renderer, template: str, expected: str, source_dir: Path
 ):
-    output = renderer.render_file(source_dir / "pages" / template)
+    output = renderer.load(source_dir / "pages" / template)()
     assert output == expected
