@@ -1,6 +1,7 @@
 ---
 from layouts import Layout
 
+route_name = "concepts-components"
 title = "Components"
 description = "Learn how to create reusable components."
 ---

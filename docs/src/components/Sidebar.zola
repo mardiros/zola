@@ -1,21 +1,23 @@
 ---
+from zola.builtins import url, url_for
+
 ---
 
 <aside class="sidebar">
     <nav>
         <h3>Introduction</h3>
-        <a href={url("/")}>Overview</a>
-        <a href={url("/getting-started.zola")}>Getting started</a>
+        <a href={url_for("index")}>Overview</a>
+        <a href={url_for("getting-started")}>Getting started</a>
 
         <h3>Core concepts</h3>
-        <a href={url("/concepts/components.zola")}>Components</a>
-        <a href={url("/concepts/pages.zola")}>Pages</a>
+        <a href={url_for("concepts-components")}>Components</a>
+        <a href={url_for("concepts-pages")}>Pages</a>
 
         <h3>API Reference</h3>
-        <a href={url("/api/builtins.zola")}>builtins</a>
+        <a href={url_for("api-builtins")}>builtins</a>
 
         <h3>Cli Reference</h3>
-        <a href={url("/cli/build.zola")}>zola build</a>
-        <a href={url("/cli/dev.zola")}>zola dev</a>
+        <a href={url_for("zola-cli-build")}>zola build</a>
+        <a href={url_for("zola-cli-dev")}>zola dev</a>
     </nav>
 </aside>
