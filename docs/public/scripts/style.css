@@ -28,7 +28,6 @@ a {
 
 .site-header nav {
     display: flex;
-    gap: 24px;
 }
 
 .docs-layout {
@@ -88,7 +87,6 @@ a {
 .site-nav {
     display: flex;
     align-items: center;
-    padding: 1rem 2rem;
 }
 .site-nav a, .nav-dropdown summary {
     color: inherit;
@@ -138,4 +136,15 @@ a {
     width: 24px;
     height: 2px;
     background: currentColor;
+}
+
+
+@media (max-width: 768px) {
+    .docs-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+    }
 }
