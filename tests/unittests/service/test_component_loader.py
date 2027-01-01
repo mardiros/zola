@@ -12,7 +12,15 @@ from zola.services.page_registry import PageRegistry
 def component_loader(source_dir: Path, page_registry: PageRegistry):
     parser = Parser()
     loader = ComponentLoader(parser, source_dir, page_registry)
-    page = loader.load(source_dir / "pages" / "hello_world.zola")
+    return loader
+
+
+def test_component_loader(
+    source_dir: Path,
+    component_loader: ComponentLoader,
+    html_equals: Any,
+):
+    page = component_loader.load(source_dir / "pages" / "hello_world.zola")
     assert html_equals(
         page(),
         """
