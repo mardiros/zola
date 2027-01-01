@@ -66,4 +66,22 @@ description = "builtins - API References."
             """
         }
     </CodeBlock>
+
+    Note that the markdown links can be written using the <code>url_for</code>,
+    otherwise the url helper is automatically used to rewrite url to add a base url.
+
+    <CodeBlock>
+        {
+        """
+            ---
+            from zola.builtins import Markdown
+            ---
+
+            <Markdown>
+                [Getting Started](url_for("getting-started"))
+            </Markdown>
+            """
+        }
+    </CodeBlock>
+
 </Layout>
