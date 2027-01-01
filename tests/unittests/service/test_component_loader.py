@@ -9,11 +9,7 @@ from zola.services.page_registry import PageRegistry
 
 
 @pytest.fixture
-def page_registry():
-    return PageRegistry(Settings())
-
-
-def test_component_loader(source_dir, page_registry: PageRegistry, html_equals: Any):
+def component_loader(source_dir: Path, page_registry: PageRegistry):
     parser = Parser()
     loader = ComponentLoader(parser, source_dir, page_registry)
     page = loader.load(source_dir / "pages" / "hello_world.zola")
