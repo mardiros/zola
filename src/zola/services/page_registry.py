@@ -28,7 +28,7 @@ class PageRegistry:
         try:
             return self._pages[name]
         except KeyError:
-            raise KeyError(f"Unknown route name: {name}") from None
+            raise ValueError(f"Unknown route name: {name}") from None
 
     def reset(self) -> None:
         """Remove all registered routes for the development server."""
