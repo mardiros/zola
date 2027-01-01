@@ -1,5 +1,6 @@
 ---
 from layouts import Layout
+from components import CodeBlock
 
 route_name = "getting-started"
 title = "Getting Started"
@@ -10,53 +11,61 @@ description = "Create your first Zola website."
     <h1>Getting Started</h1>
 
     <p>
-        Welcome to Zola. This guide will help you create your
-        first website.
+        Welcome to Zola.
+        This guide will help you create your first website.
     </p>
 
     <h2>Project structure</h2>
-
-    <pre>
-        <code>
-src/
-├── pages/
-│   └── index.zola
-└── layouts/
-    └── Layout.zola
-        </code>
-    </pre>
+    <CodeBlock>
+    {
+        """
+        src/
+        ├── pages/
+        │   └── index.zola
+        └── layouts/
+            └── Layout.zola
+        """
+    }
+    </CodeBlock>
 
 
     <h2>Add a layout</h2>
 
-    <p>Create an <strong><code>Layout.zola</code></strong> file:</p>
+    <p>Create a <strong><code>Layout.zola</code></strong> file:</p>
 
-    <pre>
-        <code>
----
-children: XNode
----
+    <CodeBlock>
+    {
+        """
+        ---
+        children: XNode
+        ---
 
-{"<!DOCTYPE html>"}<br/>
-{"<html>"}<br/>
-{"    <body>"}<br/>
-{"        {children}"}<br/>
-{"    </body>"}<br/>
-{"</html>"}
-        </code>
-    </pre>
+        <!DOCTYPE html>
+        <html>
+            <body>
+                {children}
+            </body>
+        </html>
+        """
+    }
+    </CodeBlock>
 
     <h2>Your first page</h2>
 
     <p>Create an <strong><code>index.zola</code></strong> file:</p>
 
-    <pre>
-        <code>
----
-title = "Hello Zola"
----
+    <CodeBlock>
+    {
+        """
+        ---
+        from layouts import Layout
+        title = "Hello Zola"
+        ---
 
-{"<h1>"}Hello Zola{"<"}/h1{">"}
-        </code>
-    </pre>
+        <Layout>
+            <h1>Hello Zola</h1>
+        </Layout>
+        """
+    }
+    </CodeBlock>
 </Layout>

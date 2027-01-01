@@ -1,0 +1,7 @@
+---
+title: str
+---
+
+<pre>
+    <code>{children}</code>
+</pre>

@@ -1,5 +1,6 @@
 ---
 from layouts import Layout
+from components import CodeBlock
 
 route_name = "api-builtins"
 title = "builtins"
@@ -7,35 +8,62 @@ description = "builtins - API References."
 ---
 
 <Layout title={title} description={description}>
-    <h1>Build</h1>
+    <h1>Builtins</h1>
 
     <p>
         Zola comes with few functions and components tha can be used from any project.
     </p>
 
-    <h2>URL</h2>
+    <h2 id="url">url</h2>
 
     URL should be generated
 
-    <pre><code>---
-from zola.builtins import url
----
+    <CodeBlock>
+    {
+        """
+        ---
+        from zola.builtins import url
+        ---
 
-{'<a href={url("/path/to/file.zola")}>Link</a>'}
+        <a href={url("/path/to/file.zola")}>Link</a>
+        """
+    }
+    </CodeBlock>
 
-</code></pre>
+    <h2 id="url_for">url_for</h2>
+
+    Page that declare a route_name can be linked by there route_name
+    using the <code>url_for</code> helper.
+
+    <CodeBlock>
+    {
+        """
+        ---
+        from zola.builtins import url_for
+        ---
+
+        <a href={url_for("about")}>Link</a>
+        """
+    }
+    </CodeBlock>
+
+
 
     <h2>Markdown</h2>
 
     Write inline markdown using the Markdown zola component.
 
-    <pre><code>---
-from zola.builtins import Markdown
----
+    <CodeBlock>
+        {
+        """
+            ---
+            from zola.builtins import Markdown
+            ---
 
-{"<Markdown>"}
-    # Build static websites with Python
-{"</Markdown>"}
-</code></pre>
-
+            <Markdown>
+                # Build static websites with Python
+            </Markdown>
+            """
+        }
+    </CodeBlock>
 </Layout>

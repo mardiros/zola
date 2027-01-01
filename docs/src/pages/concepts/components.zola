@@ -1,5 +1,6 @@
 ---
 from layouts import Layout
+from components import CodeBlock
 
 route_name = "concepts-components"
 title = "Components"
@@ -16,15 +17,17 @@ description = "Learn how to create reusable components."
 
     <h2>Defining a component</h2>
 
-    <pre>
-        <code>
----
-title: str
----
+    <CodeBlock>
+    {
+        """
+        ---
+        title: str
+        ---
 
-{"<h1>{title}</h1>"}
-        </code>
-    </pre>
+        <h1>{title}</h1>
+        """
+    }
+    </CodeBlock>
 
     <h2>Using a component</h2>
 

@@ -14,6 +14,9 @@ def url(path: str) -> str:
     return path
 
 
-def url_for(route_name: str) -> str:
+def url_for(route_name: str, *, fragment: str | None = None) -> str:
     """Return the url of the given page by its route_name."""
-    return page_registry.url_for(route_name)
+    url = page_registry.url_for(route_name)
+    if fragment:
+        url = f"{url}#{fragment}"
+    return url
