@@ -1,4 +1,6 @@
 ---
+from zola.builtins import url
+
 title: str
 description: str = ""
 ---

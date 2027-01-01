@@ -1,5 +1,5 @@
 ---
-from ...components import Layout
+from components import Layout
 from zola.builtins import url
 
 title = "Hello Zola"
