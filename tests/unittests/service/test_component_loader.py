@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -85,3 +86,28 @@ def test_component_circular_import(
         or str(ctx.value)
         == f"Circular dependency: {broken_dir}/circular_import.zola and {broken_dir}/circular_import2.zola"
     )
+
+
+def test_load_python(
+    page_registry: PageRegistry,
+    component_loader: ComponentLoader,
+):
+    page_registry.register("index", "/index.html")
+    component_loader.load_python("url_for", url_for, "builtins")
+    assert component_loader.catalog.render("<>{url_for('index')}</>") == "/index.html"
+    # reload
+    component_loader.load_python("url_for", url_for, "builtins")
+    assert component_loader.catalog.render("<>{url_for('index')}</>") == "/index.html"
+
+
+def test_load_python_runtimeerror(
+    page_registry: PageRegistry,
+    component_loader: ComponentLoader,
+):
+    page_registry.register("index", "/index.html")
+    component_loader.load_python("url_for", url_for, "builtins")
+    assert component_loader.catalog.render("<>{url_for('index')}</>") == "/index.html"
+    with pytest.raises(RuntimeError) as ctx:
+        component_loader.load_python("url_for", url, "builtins")
+
+    assert str(ctx.value) == f"builtins.url_for has been altered ({url})"

@@ -7,11 +7,13 @@ from zola.services.renderer import Renderer
 
 @pytest.fixture
 def renderer(source_dir: Path, public_dir: Path, tmp_path: Path):
-    return Renderer(
+    ret = Renderer(
         source_dir,
         output_dir=tmp_path,
         public_dir=public_dir,
     )
+    yield ret
+    ret.reset()
 
 
 def test_reset(renderer: Renderer):

@@ -2,6 +2,7 @@
 from components import Layout
 from zola.builtins import url
 
+route_name = "subpage"
 title = "Hello Zola"
 ---
 

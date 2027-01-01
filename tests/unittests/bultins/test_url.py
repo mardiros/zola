@@ -1,6 +1,7 @@
 import pytest
 
-from zola.builtins import url
+from zola.builtins import url, url_for
+from zola.services.page_registry import PageRegistry
 
 
 @pytest.mark.parametrize(
@@ -20,3 +21,17 @@ from zola.builtins import url
 )
 def test_url(path: str, expected: str):
     assert url(path) == expected
+
+
+def test_url_for(page_registry: PageRegistry):
+    page_registry.register("page", "/index.html")
+    page_registry.register("subpage", "/subpage/index.html")
+    assert url_for("subpage") == "/subpage/index.html"
+
+
+def test_url_for_unknown(page_registry: PageRegistry):
+    page_registry.register("page", "/index.html")
+    with pytest.raises(ValueError) as ctx:
+        url_for("subpage")
+
+    assert str(ctx.value) == "Unknown route name: subpage"
