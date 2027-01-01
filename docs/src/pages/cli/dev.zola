@@ -1,6 +1,7 @@
 ---
 from layouts import Layout
 
+route_name = "zola-cli-dev"
 title = "zola dev"
 description = "Start a local development server with automatic rebuilds."
 ---

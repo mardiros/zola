@@ -1,11 +1,19 @@
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from pathlib import Path
 from typing import Any
 from unittest import mock
 
 import pytest
 
+import zola.registry
 from zola.entrypoints.cli import build, dev_command, main, parse_args
+from zola.services.page_registry import PageRegistry
+
+
+@pytest.fixture(autouse=True)
+def page_registry() -> Iterator[PageRegistry]:
+    yield zola.registry.page_registry
+    zola.registry.page_registry.reset()
 
 
 @pytest.fixture

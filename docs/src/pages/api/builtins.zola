@@ -1,6 +1,7 @@
 ---
 from layouts import Layout
 
+route_name = "api-builtins"
 title = "builtins"
 description = "builtins - API References."
 ---

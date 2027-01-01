@@ -2,6 +2,7 @@
 from layouts import Layout
 from zola.builtins import Markdown
 
+route_name = "index"
 title = "Documentation"
 description = "Welcome to Zola documentation."
 ---

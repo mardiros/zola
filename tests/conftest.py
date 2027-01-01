@@ -1,7 +1,13 @@
+from collections.abc import Iterator
 from pathlib import Path
 
 import bs4
 import pytest
+
+from zola.registry import Settings
+from zola.registry import page_registry as global_pageregistry
+from zola.registry import settings as global_settings
+from zola.services.page_registry import PageRegistry
 
 
 @pytest.fixture()
@@ -30,6 +36,17 @@ def soup():
         return bs4.BeautifulSoup(html.strip(), "html.parser")
 
     return bsoup
+
+
+@pytest.fixture(autouse=True)
+def settings() -> Settings:
+    return global_settings
+
+
+@pytest.fixture
+def page_registry(settings: Settings) -> Iterator[PageRegistry]:
+    yield global_pageregistry
+    global_pageregistry.reset()
 
 
 def normalize(node):

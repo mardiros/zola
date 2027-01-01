@@ -7,11 +7,13 @@ from zola.services.renderer import Renderer
 
 @pytest.fixture
 def renderer(source_dir: Path, public_dir: Path, tmp_path: Path):
-    return Renderer(
+    ret = Renderer(
         source_dir,
         output_dir=tmp_path,
         public_dir=public_dir,
     )
+    yield ret
+    ret.reset()
 
 
 def test_reset(renderer: Renderer):
@@ -93,5 +95,5 @@ def test_render_out_in_public(source_dir: Path, public_dir: Path):
 def test_render_markdown(
     renderer: Renderer, template: str, expected: str, source_dir: Path
 ):
-    output = renderer.render_file(source_dir / "pages" / template)
+    output = renderer.load(source_dir / "pages" / template)()
     assert output == expected

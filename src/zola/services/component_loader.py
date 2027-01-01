@@ -10,6 +10,7 @@ from typing import Any
 from xcomponent import Catalog, Markup, XNode
 
 from zola.domain.model import ComponentDefinition, ZolaComponent
+from zola.services.page_registry import PageRegistry
 from zola.services.parser import Parser
 
 
@@ -20,6 +21,7 @@ class ImportType(Enum):
 
 @dataclass
 class ImportDefinition:
+    import_line: ast.ImportFrom
     type: ImportType
     name: str
     path: Path | None = None
@@ -45,6 +47,10 @@ def compile_component(
         if name in definition.values
     ]
 
+    imports = ";\n".join(ast.unparse(import_) for import_ in definition.imports)
+    if imports:
+        imports = f"{imports};\n"
+    template = f"{imports}<>{definition.template}</>"
     function = ast.FunctionDef(
         name=name,
         args=ast.arguments(
@@ -54,7 +60,7 @@ def compile_component(
             kw_defaults=[],
             defaults=defaults,
         ),
-        body=[ast.Return(value=ast.Constant(value=f"<>{definition.template}</>"))],
+        body=[ast.Return(value=ast.Constant(value=template))],
         decorator_list=[],
     )
 
@@ -64,6 +70,7 @@ def compile_component(
     )
 
     module = ast.fix_missing_locations(module)
+    # print(ast.unparse(module))
 
     code = compile(module, filename="<zola>", mode="exec")
 
@@ -91,16 +98,14 @@ def evaluate_values(
 
 
 class ComponentLoader:
-    def __init__(
-        self,
-        parser: Parser,
-        source_dir: Path,
-    ):
+    def __init__(self, parser: Parser, source_dir: Path, page_registry: PageRegistry):
         self.source_dir = source_dir
         self.parser = parser
         self.catalog = Catalog()
         self.loading: set[Path] = set()
         self.loaded: dict[Path, ZolaComponent] = {}
+        self.function_loaded: dict[tuple[str, str], str] = {}
+        self.page_registry = page_registry
 
     def resolve_import(
         self,
@@ -122,6 +127,7 @@ class ComponentLoader:
 
             if zolafile.is_file():
                 yield ImportDefinition(
+                    import_line=imported,
                     type=ImportType.ZOLA,
                     name=alias.name,
                     path=zolafile,
@@ -148,6 +154,7 @@ class ComponentLoader:
                         zolafile = Path(module.__file__).parent / f"{alias.name}.zola"
                         if zolafile.is_file():
                             yield ImportDefinition(
+                                import_line=imported,
                                 type=ImportType.ZOLA,
                                 name=alias.name,
                                 path=zolafile,
@@ -156,6 +163,7 @@ class ComponentLoader:
 
             if spec is not None:
                 yield ImportDefinition(
+                    import_line=imported,
                     type=ImportType.PYTHON,
                     name=alias.name,
                     obj=obj,
@@ -167,28 +175,42 @@ class ComponentLoader:
             )
             raise ImportError(f"Cannot resolve import '{module_name}' from '{path}'")
 
-    def register(self, path: Path, definition: ComponentDefinition) -> ZolaComponent:
+    def register(
+        self, path: Path, definition: ComponentDefinition, namespace: str | None
+    ) -> ZolaComponent:
         component_name = path.name.rstrip(".zola")
-        namespace = {
+        if namespace is None:
+            namespace = ".".join(path.parent.relative_to(self.source_dir).parts)
+
+        globals = {
             "Any": Any,
             "Markup": Markup,
             "XNode": XNode,
         }
 
-        fn = compile_component(component_name, definition, namespace)
-        xcomponent = self.catalog.component(component_name)(fn)
+        fn = compile_component(component_name, definition, globals)
+
+        xcomponent = self.catalog.component(name=component_name, namespace=namespace)(
+            fn
+        )
+        context = evaluate_values(definition, globals)
         return ZolaComponent(
             fn=xcomponent,
-            context=evaluate_values(definition, namespace),
+            context=context,
         )
 
-    def load_python(self, name: str, obj: Any):
+    def load_python(self, name: str, obj: Any, namespace: str):
+        if (name, namespace) in self.function_loaded:
+            if self.function_loaded[(name, namespace)] is obj:
+                return
+            raise RuntimeError(f"{namespace}.{name} has been altered ({obj})")
+        self.function_loaded[(name, namespace)] = obj
         if callable(obj):
-            self.catalog.function(name)(obj)
+            self.catalog.function(name, namespace=namespace)(obj)
         else:
             raise NotImplementedError
 
-    def load(self, path: Path) -> ZolaComponent:
+    def load(self, path: Path, namespace: str | None = None) -> ZolaComponent:
         path = path.resolve()
 
         if path in self.loaded:
@@ -209,12 +231,20 @@ class ComponentLoader:
             for dep in dependencies:
                 match dep.type:
                     case ImportType.PYTHON:
-                        self.load_python(dep.name, dep.obj)
+                        self.load_python(
+                            dep.name, dep.obj, dep.import_line.module or ""
+                        )
                     case ImportType.ZOLA:
                         assert dep.path
-                        self.load(dep.path)
 
-        component = self.register(path, definition)
+                        self.load(dep.path, dep.import_line.module)
+
+        component = self.register(path, definition, namespace)
+        if component.route_name:
+            relative_path = path.relative_to(self.source_dir / "pages")
+            urlpath = "/" + relative_path.with_suffix(".html").as_posix()
+
+            self.page_registry.register(component.route_name, urlpath)
 
         self.loading.remove(path)
         self.loaded[path] = component

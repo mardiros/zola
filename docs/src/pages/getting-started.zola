@@ -1,6 +1,7 @@
 ---
 from layouts import Layout
 
+route_name = "getting-started"
 title = "Getting Started"
 description = "Create your first Zola website."
 ---

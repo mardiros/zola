@@ -1,5 +1,5 @@
 ---
-from . import HtmlHead
+from components import HtmlHead
 
 title: str
 children: XNode
