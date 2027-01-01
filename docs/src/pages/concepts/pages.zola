@@ -1,5 +1,8 @@
 ---
+from zola.builtins import url_for
+
 from layouts import Layout
+from components import CodeBlock
 
 route_name = "concepts-pages"
 title = "Pages"
@@ -17,23 +20,28 @@ description = "Learn how pages work in Zola."
     <h2>Creating a page</h2>
 
     <p>
-        A page contains a Python frontmatter block followed by an
-        XComponent template.
+        A page contains a Python frontmatter block followed by a XComponent template.
     </p>
 
-    <pre><code>---
-title = "Hello Zola"
-description = "My first Zola page"
----
-{"<>"}<br/>
-{"    <h1>{title}</h1>"}<br/>
-{"    <p>Welcome to my website.</p>"}<br/>
-{"</>"}<br/>
-</code></pre>
+    <CodeBlock>
+    {
+        """
+        ---
+        route_name = "index"
+        title = "Hello Zola"
+        description = "My first Zola page"
+        ---
+        <h1>{title}</h1>
+        <p>Welcome to my website.</p>
+        """
+    }
+    </CodeBlock>
 
     <p>
-        Variables declared in the frontmatter are available inside
-        the template.
+        Variables declared in the frontmatter are available inside the template.
+        The attribute <code>route_name</code> is not mandatory but can be used by
+        the <a href={url_for("api-builtins", fragment="url_for")}>
+        url_for builtins function</a>.
     </p>
 
     <h2>Project structure</h2>
@@ -43,19 +51,25 @@ description = "My first Zola page"
         directories are supported.
     </p>
 
-    <pre><code>my-site/
-├── src/
-│   ├── pages/
-│   │   ├── index.zola
-│   │   ├── about.zola
-│   │   └── blog/
-│   │       └── first-post.zola
-│   ├── components/
-│   └── layouts/
-│       └── Layout.zola
-└── public/
-    └── favicon.ico
-</code></pre>
+    <CodeBlock>
+    {
+        """
+        my-site/
+        ├── src/
+        │   ├── pages/
+        │   │   ├── index.zola
+        │   │   ├── about.zola
+        │   │   └── blog/
+        │   │       └── first-post.zola
+        │   ├── components/
+        │   └── layouts/
+        │       └── Layout.zola
+        └── public/
+            └── favicon.ico
+        """
+    }
+    </CodeBlock>
+
     <h2>Generated files</h2>
 
     <p>
@@ -64,11 +78,17 @@ description = "My first Zola page"
         extension is replaced with <code>.html</code>.
     </p>
 
-    <pre><code>dist/
-├── index.html
-├── about.html
-└── blog/
-    └── first-post.html</code></pre>
+    <CodeBlock>
+    {
+        """
+        dist/
+        ├── index.html
+        ├── about.html
+        └── blog/
+            └── first-post.html
+        """
+    }
+    </CodeBlock>
 
     <h2>Using components</h2>
 
@@ -77,16 +97,23 @@ description = "My first Zola page"
         reusable UI elements.
     </p>
 
-    <pre><code>---
-from .components import Layout
+    <CodeBlock>
+    {
+        """
+        ---
+        from components import Layout
 
-title = "About"
----
+        route_name = "about"
+        title = "About"
+        ---
 
-{"<Layout title={title}>"}<br/>
-{"    <h1>About us</h1>"}<br/>
-{"    <p>This is our about page.</p>"}<br/>
-{"</Layout>"}</code></pre>
+        <Layout title={title}>
+            <h1>About us</h1>
+            <p>This is our about page.</p>
+        </Layout>
+        """
+    }
+    </CodeBlock>
 
     <h2>Static assets</h2>
 
@@ -96,15 +123,20 @@ title = "About"
         JavaScript, images and fonts.
     </p>
 
-    <pre><code>my-site/
-├── src/
-│   ├── pages/
-│   │   └── index.zola
-│   ├── components/
-│   └── layouts/
-└── public/
-    └── images/
-</code></pre>
+    <CodeBlock>
+    {
+        """
+        my-site/
+        ├── src/
+        │   ├── pages/
+        │   │   └── index.zola
+        │   ├── components/
+        │   └── layouts/
+        └── public/
+            └── images/
+        """
+    }
+    </CodeBlock>
     <p>
         After building, the stylesheet is available at
         <code>dist/styles/main.css</code>.

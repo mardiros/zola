@@ -12,7 +12,6 @@ description = "Welcome to Zola documentation."
         <Markdown>
             # Build static websites with Python
 
-
             Zola is a modern static site generator inspired by Astro,
             powered by Python and XComponent.
 

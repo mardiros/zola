@@ -28,6 +28,10 @@ def test_url_for(page_registry: PageRegistry):
     page_registry.register("subpage", "/subpage/index.html")
     assert url_for("subpage") == "/subpage/index.html"
 
+def test_url_for_fragment(page_registry: PageRegistry):
+    page_registry.register("subpage", "/subpage/index.html")
+    assert url_for("subpage", fragment="sec22") == "/subpage/index.html#sec22"
+
 
 def test_url_for_unknown(page_registry: PageRegistry):
     page_registry.register("page", "/index.html")

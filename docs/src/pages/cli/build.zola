@@ -1,4 +1,5 @@
 ---
+from components import CodeBlock
 from layouts import Layout
 
 route_name = "zola-cli-build"
@@ -77,19 +78,25 @@ description = "Build your Zola website into static HTML files."
         <code>.zola</code> to <code>.html</code>.
     </p>
 
-    <pre><code>src/
-├── index.zola
-├── about.zola
-├── components/
-│   └── Layout.zola
-└── assets/
-    └── logo.svg
+    <CodeBlock>
+    {
+        """
+        src/
+        ├── index.zola
+        ├── about.zola
+        ├── components/
+        │   └── Layout.zola
+        └── assets/
+            └── logo.svg
 
-dist/
-├── index.html
-├── about.html
-└── assets/
-    └── logo.svg</code></pre>
+        dist/
+        ├── index.html
+        ├── about.html
+        └── assets/
+            └── logo.svg
+        """
+    }
+    </CodeBlock>
 
     <h2>Build output</h2>
 
