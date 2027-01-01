@@ -1,6 +1,10 @@
+## 0.0.9  - Released on 2027-01-01
+* Add route_name and url_for supports. 
+* Upgrade XComponent.
+
 ## 0.0.8  - Released on 2026-12-25
 * Add markdown supports.
-* Replace .zola files by .html in url during normalization
+* Replace .zola files by .html in url during normalization.
 
 ## 0.0.7  - Released on 2026-12-24
 * Fix doc generation. 
