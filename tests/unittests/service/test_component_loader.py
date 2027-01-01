@@ -3,7 +3,7 @@ from typing import Any
 import pytest
 
 from src.zola.services.parser import Parser
-from zola.registry import Settings
+from zola.builtins import url, url_for
 from zola.services.component_loader import ComponentLoader
 from zola.services.page_registry import PageRegistry
 
