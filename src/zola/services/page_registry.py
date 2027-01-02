@@ -1,5 +1,6 @@
 import posixpath
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
+from urllib.parse import quote
 
 if TYPE_CHECKING:
     from zola.registry import Settings
@@ -24,11 +25,15 @@ class PageRegistry:
         )
         return path
 
-    def url_for(self, name: str) -> str:
+    def url_for(self, name: str, **kwargs: Any) -> str:
         try:
-            return self._pages[name]
+            pattern = self._pages[name]
         except KeyError:
             raise ValueError(f"Unknown route name: {name}") from None
+
+        params = {key: quote(str(value), safe="") for key, value in kwargs.items()}
+
+        return pattern.format(**params)
 
     def reset(self) -> None:
         """Remove all registered routes for the development server."""

@@ -1,3 +1,5 @@
+from typing import Any
+
 from zola.registry import page_registry
 
 
@@ -14,9 +16,9 @@ def url(path: str) -> str:
     return path
 
 
-def url_for(route_name: str, *, fragment: str | None = None) -> str:
+def url_for(route_name: str, *, fragment: str | None = None, **kwargs: Any) -> str:
     """Return the url of the given page by its route_name."""
-    url = page_registry.url_for(route_name)
+    url = page_registry.url_for(route_name, **kwargs)
     if fragment:
         url = f"{url}#{fragment}"
     return url
