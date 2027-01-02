@@ -1,0 +1,12 @@
+---
+from zola.datasource import MarkdownDatasource
+from components import CodeBlock
+from layouts import Layout
+
+datasource = MarkdownDatasource("/md/cli/*.md")
+route_name = "zola-cli"
+---
+
+<Layout title={datasource.metadata.title} description={datasource.metadata.description}>
+    {datasource.markup}
+</Layout>

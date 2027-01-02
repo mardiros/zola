@@ -41,22 +41,22 @@ def test_render_pages_datasource(source_dir: Path, dummy_component: ZolaComponen
     )
     ret = pdef.render_pages(source_dir)
 
-    assert list(ret) == [
-        (
-            "/my-first-post",
-            textwrap.dedent(
-                """\
-                <h1>frontmatter</h1>
-                <p>welcome to my blog</p>
-                """,
-            ),
-        ),
+    assert sorted(ret) == [
         (
             "/cutty-cats",
             textwrap.dedent(
                 """\
                 <h1>I love cats</h1>
                 <p>the whole internet is in love with kitten, right?</p>
+                """,
+            ),
+        ),
+        (
+            "/my-first-post",
+            textwrap.dedent(
+                """\
+                <h1>frontmatter</h1>
+                <p>welcome to my blog</p>
                 """,
             ),
         ),

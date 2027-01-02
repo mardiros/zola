@@ -17,7 +17,7 @@ from zola.builtins import url, url_for
         <a href={url_for("api-builtins")}>builtins</a>
 
         <h3>Cli Reference</h3>
-        <a href={url_for("zola-cli-build")}>zola build</a>
-        <a href={url_for("zola-cli-dev")}>zola dev</a>
+        <a href={url_for("zola-cli", cmd="build")}>zola build</a>
+        <a href={url_for("zola-cli", cmd="dev")}>zola dev</a>
     </nav>
 </aside>
