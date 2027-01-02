@@ -1,7 +1,9 @@
 from pathlib import Path
 
 import pytest
+from xcomponent import Markup
 
+from zola.domain.typing import DataSourceRecord
 from zola.services.renderer import Renderer
 
 
@@ -95,5 +97,28 @@ def test_render_out_in_public(source_dir: Path, public_dir: Path):
 def test_render_markdown(
     renderer: Renderer, template: str, expected: str, source_dir: Path
 ):
-    output = renderer.load(source_dir / "pages" / template)()
+    output = renderer.load(source_dir / "pages" / template).render_content()
+    assert output == expected
+
+
+@pytest.mark.parametrize(
+    "template,expected",
+    [
+        pytest.param(
+            "blog/[slug].zola",
+            "<html><title>one</title><body><div>YOLO</div></body></html>",
+        )
+    ],
+)
+def test_render_markdown_datasource(
+    renderer: Renderer, template: str, expected: str, source_dir: Path
+):
+    output = renderer.load(source_dir / "pages" / template).render_content(
+        DataSourceRecord(
+            {
+                "metadata": {"title": "one", "slug": "the-one"},
+                "markup": Markup("<div>YOLO</div>"),
+            }
+        )
+    )
     assert output == expected
