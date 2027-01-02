@@ -1,0 +1,240 @@
+---
+from zola.builtins import url_for
+from zola.builtins import Markdown
+
+from layouts import Layout
+from components import CodeBlock
+
+route_name = "concepts-datasources"
+title = "Datasources"
+description = "Generate multiple static pages from a single Zola component using dynamic routes and datasources, including Markdown files with frontmatter."
+---
+
+<Layout title={title} description={description}>
+
+    <Markdown>
+        # Datasources
+
+        Datasources allow you to generate multiple pages from a single Zola component.
+        They are particularly useful for content-driven websites such as blogs,
+        documentation sites, product catalogs, or portfolios.
+
+        Instead of creating one `.zola` file for every page, you can define a dynamic
+        route and use a datasource to generate pages automatically.
+
+        ## Dynamic routes
+
+        A dynamic route is defined by placing parameters in square brackets in the filename.
+
+        For example:
+
+        ```text
+        pages/
+        └── blog/
+            └── [slug].zola
+        ```
+
+        The `[slug]` parameter indicates that the page will be generated
+        multiple times, once for each record provided by its datasource.
+
+        Each generated page will have its own URL:
+
+        ```text
+        /blog/hello-world.html
+        /blog/another-post.html
+        /blog/my-third-post.html
+        ```
+
+        ## Defining a datasource
+
+        A datasource is configured in the frontmatter of a `.zola` file.
+
+        For example:
+
+        ```zola
+        ---
+        from zola.datasource import MarkdownDatasource
+
+        datasource = MarkdownDatasource("content/blog/*.md")
+        ---
+        ```
+
+        the name `datasource` is detected and make this zola template generate
+        multiple files.
+
+        the  `slug` or any routing parameters has to be declared in the frontmatter
+        of each markdown input files in the datasource.
+
+        ## Markdown datasource
+
+        The Markdown datasource allows you to generate pages from Markdown files
+        containing frontmatter.
+
+        Consider the following directory:
+
+        ```text
+        my-site/
+        ├── src/
+        │   ├── pages/
+        │   │   ├── index.zola
+        │   │   └── blog/
+        │   │       └── [slug].md
+        │   ├── content/
+        │   │       ├── hello-world.md
+        │   │       ├── another-post.md
+        │   │       └── my-third-post.md
+        │   ├── components/
+        │   └── layouts/
+        │       └── Layout.zola
+        └── public/
+            └── favicon.ico
+        ```
+
+        Each Markdown file represents one record.
+
+        A Markdown file can contain metadata and content:
+
+        ```markdown
+        ---
+        title: Hello World
+        slug: hello-world
+        date: 2026-12-20
+        description: My first blog post.
+        ---
+
+        # Hello World
+
+        This is the content of my first blog post.
+        ```
+
+        Zola reads the frontmatter and Markdown content to build the datasource records.
+
+        The `path` property supports glob patterns, allowing you to select multiple Markdown files.
+
+        ## Accessing datasource records
+
+        Each generated page receives its corresponding datasource record through the `page` variable.
+
+        For example, your `pages/blog/[slug].zola` file could look like this:
+    </Markdown>
+    <CodeBlock>
+    {
+        """
+        ---
+        from layouts import Layout
+
+        route_name = "blog-post"
+        ---
+        <Layout title={datasource.metadata.title} description={datasource.metadata.description}>
+            {datasource.markup}
+        </Layout>
+        """
+    }
+    </CodeBlock>
+    <Markdown>
+        Each generated page receives a different `page` object.
+
+        For example, `/blog/hello-world.html` receives the data from `hello-world.md`, while
+        `/blog/another-post.html` receives the data from `another-post.md`.
+
+        ## Route parameters
+
+        Dynamic route parameters are also accessible through `datasource.metadata`.
+
+        For example, with the following route:
+
+        ```text
+        pages/
+        └── blog/
+            └── [slug].zola
+        ```
+
+        You can access the current slug:
+    </Markdown>
+    {
+        """
+        <p>Current slug: {datasource.metadata.slug}</p>
+        """
+    }
+    <Markdown>
+        Multiple parameters are supported:
+
+        ```text
+        pages/
+        └── blog/
+            └── [year]/
+                └── [slug].zola
+        ```
+
+        This allows routes such as:
+
+        ```text
+        /blog/2026/hello-world.html
+        /blog/2027/another-post.html
+        ```
+
+        ## Linking to dynamic pages
+
+        You can use the `url_for` helper to generate URLs for dynamic routes.
+
+        For example:
+    </Markdown>
+    <CodeBlock>
+    {
+        """
+        ---
+        from zola.builtins import url_for
+        ---
+
+        my <a href="{url_for("blog-post", slug="hello-world")}">first blog post</a>.
+        """
+    }
+    </CodeBlock>
+    <Markdown>
+        The route parameters are automatically substituted into the URL pattern.
+
+        This is preferable to manually constructing URLs because it keeps links synchronized with your route definitions.
+
+        ## Generated output
+
+        Datasources are processed during the build.
+
+        Each matching record produces a separate static HTML page.
+
+        For example:
+
+        ```text
+        pages/
+        └── blog/
+            └── [slug].zola
+
+        content/
+        └── blog/
+            ├── hello-world.md
+            └── another-post.md
+        ```
+
+        Produces:
+
+        ```text
+        dist/
+        └── blog/
+            ├── hello-world.html
+            └── another-post.html
+        ```
+
+        The generated pages are ordinary static HTML files and can be served by
+        any static web server.
+
+        ## Summary
+
+        Datasources provide a simple way to separate content from presentation:
+
+        - **Dynamic routes** using square brackets define the URL structure.
+        - **Datasources** provide the records used to generate pages.
+        - **Markdown frontmatter** provides metadata for each record, used for the routing and  template variable.
+
+        This makes it possible to build content-driven websites without manually
+        creating a component for every page.
+    </Markdown>
+</Layout>

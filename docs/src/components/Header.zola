@@ -1,9 +1,9 @@
 ---
-from zola.builtins import url
+from zola.builtins import url, url_for
 ---
 
 <header class="site-header">
-    <a href={url("/")} class="logo">
+    <a href={url_for("index")} class="logo">
         <img src={url("/statics/zola-wordmark.svg")} alt="Zola" width="120"/>
     </a>
 
@@ -15,12 +15,13 @@ from zola.builtins import url
             Documentation
             </summary>
             <div class="dropdown-menu">
-                <a href={url("/getting-started.zola")}>Getting started</a>
-                <a href={url("/concepts/components.zola")}>Components</a>
-                <a href={url("/concepts/pages.zola")}>Pages</a>
-                <a href={url("/api/builtins.zola")}>api references</a>
-                <a href={url("/cli/build.zola")}>zola build</a>
-                <a href={url("/cli/dev.zola")}>zola dev</a>
+                <a href={url_for("getting-started")}>Getting started</a>
+                <a href={url_for("concepts-components")}>Components</a>
+                <a href={url_for("concepts-pages")}>Pages</a>
+                <a href={url_for("concepts-datasources")}>Datasources</a>
+                <a href={url_for("api-builtins")}>builtins</a>
+                <a href={url_for("zola-cli", cmd="build")}>zola build</a>
+                <a href={url_for("zola-cli", cmd="dev")}>zola dev</a>
                 <a href="https://github.com/mardiros/zola">GitHub</a>
             </div>
         </details>

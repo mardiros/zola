@@ -12,6 +12,7 @@ from zola.builtins import url, url_for
         <h3>Core concepts</h3>
         <a href={url_for("concepts-components")}>Components</a>
         <a href={url_for("concepts-pages")}>Pages</a>
+        <a href={url_for("concepts-datasources")}>Datasources</a>
 
         <h3>API Reference</h3>
         <a href={url_for("api-builtins")}>builtins</a>
