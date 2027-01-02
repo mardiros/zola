@@ -1,0 +1,13 @@
+---
+from zola.datasource import MarkdownDatasource
+
+datasource = MarkdownDatasource("datasource/blog/*.md")
+
+---
+
+<html>
+    <title>{datasource.metadata.title}</title>
+    <body>
+        {datasource.markup}
+    </body>
+</html>

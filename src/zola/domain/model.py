@@ -1,7 +1,14 @@
 import ast
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
-from typing import Any
+from pathlib import Path
+from typing import Any, Protocol
+
+from zola.domain.typing import DataSourceRecord
+
+
+class DataSource(Protocol):
+    def load(self, source_dir: Path) -> Iterator[DataSourceRecord]: ...
 
 
 @dataclass
