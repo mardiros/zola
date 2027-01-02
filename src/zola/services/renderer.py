@@ -1,7 +1,7 @@
 import shutil
 from pathlib import Path
 
-from zola.domain.model import ZolaComponent
+from zola.domain.model import PageDefinition
 from zola.registry import page_registry, settings
 from zola.services.component_loader import ComponentLoader
 from zola.services.parser import Parser
@@ -19,18 +19,32 @@ class Renderer:
         self.output_dir = Path(output_dir).resolve()
         self.public_dir = Path(public_dir).resolve()
         self.parser = Parser()
-        self.loader = ComponentLoader(self.parser, self.source_dir, page_registry)
+        self.loader = ComponentLoader(self.parser, self.source_dir)
         settings.base_path = base_path
-        self.pages: dict[Path, ZolaComponent] = {}
+        self.pages: dict[Path, PageDefinition] = {}
 
-    def load(self, path: Path) -> ZolaComponent:
+    def load(self, path: Path) -> PageDefinition:
         """Render a zola page."""
-        self.pages[path] = self.loader.load(path)
+        relative_path = path.relative_to(self.source_dir / "pages")
+        route_pattern_path = (self.output_dir / relative_path).with_suffix(".html")
+        route_pattern = str(route_pattern_path).replace("[", "{").replace("]", "}")
+
+        component = self.loader.load(path)
+        datasource = component.context.pop("datasource", None)
+        self.pages[path] = PageDefinition(
+            component=component,
+            datasource=datasource,
+            route_pattern=route_pattern,
+        )
+        if component.route_name:
+            urlpath = "/" + relative_path.with_suffix(".html").as_posix()
+            urlpath = urlpath.replace("[", "{").replace("]", "}")
+            page_registry.register(component.route_name, urlpath)
         return self.pages[path]
 
     def reset(self) -> None:
         page_registry.reset()
-        self.loader = ComponentLoader(self.parser, self.source_dir, page_registry)
+        self.loader = ComponentLoader(self.parser, self.source_dir)
 
     def render_dir(
         self,
@@ -71,12 +85,11 @@ class Renderer:
             self.load(file)
 
         # Render pages
-        for file, page in self.pages.items():
-            relative_path = file.relative_to(pages_dir)
-            output_path = (self.output_dir / relative_path).with_suffix(".html")
-
-            output_path.parent.mkdir(parents=True, exist_ok=True)
-            output_path.write_text(page(), encoding="utf-8")
+        for page in self.pages.values():
+            for page_path, page_content in page.render_pages(self.source_dir):
+                output_path = self.output_dir / page_path
+                output_path.parent.mkdir(parents=True, exist_ok=True)
+                output_path.write_text(page_content, encoding="utf-8")
 
         # Copy public assets
         if self.public_dir.is_dir():

@@ -10,9 +10,9 @@ from zola.services.page_registry import PageRegistry
 
 
 @pytest.fixture
-def component_loader(source_dir: Path, page_registry: PageRegistry):
+def component_loader(source_dir: Path):
     parser = Parser()
-    loader = ComponentLoader(parser, source_dir, page_registry)
+    loader = ComponentLoader(parser, source_dir)
     return loader
 
 
@@ -37,11 +37,9 @@ def test_component_loader(
     )
 
 
-def test_component_loader_traverse_path(
-    source_dir, page_registry: PageRegistry, html_equals: Any
-):
+def test_component_loader_traverse_path(source_dir, html_equals: Any):
     parser = Parser()
-    loader = ComponentLoader(parser, source_dir, page_registry)
+    loader = ComponentLoader(parser, source_dir)
     page = loader.load(source_dir / "pages" / "subpage" / "index.zola")
     assert html_equals(
         page(),
@@ -58,11 +56,9 @@ def test_component_loader_traverse_path(
     )
 
 
-def test_component_import_error(
-    broken_dir, page_registry: PageRegistry, html_equals: Any
-):
+def test_component_import_error(broken_dir, html_equals: Any):
     parser = Parser()
-    loader = ComponentLoader(parser, broken_dir, page_registry)
+    loader = ComponentLoader(parser, broken_dir)
     with pytest.raises(ImportError) as ctx:
         loader.load(broken_dir / "broken_import.zola")
 
@@ -72,11 +68,9 @@ def test_component_import_error(
     )
 
 
-def test_component_circular_import(
-    broken_dir, page_registry: PageRegistry, html_equals: Any
-):
+def test_component_circular_import(broken_dir):
     parser = Parser()
-    loader = ComponentLoader(parser, broken_dir, page_registry)
+    loader = ComponentLoader(parser, broken_dir)
     with pytest.raises(ImportError) as ctx:
         loader.load(broken_dir / "circular_import.zola")
 
